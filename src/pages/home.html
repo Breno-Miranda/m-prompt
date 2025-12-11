@@ -1,0 +1,2142 @@
+<!-- Prompt Builder Page - JSON Prompt Engineering -->
+<section class="prompt-builder-page">
+  <!-- Hero Section -->
+  <div class="prompt-hero">
+    <div class="container">
+      <div class="hero-content text-center">
+        <span class="badge-glow mb-3">
+          <i class="bi bi-braces-asterisk"></i> JSON Prompt Engineering
+        </span>
+        <h1 class="display-4 fw-bold gradient-text mb-3">
+          Prompt Builder
+        </h1>
+        <p class="lead text-muted mb-4">
+          Transforme linguagem natural em prompts JSON otimizados.<br>
+          <strong>Economize até 50% em tokens</strong> com estruturas semânticas densas.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Builder Section -->
+  <div class="container py-5">
+    <div class="row g-4">
+      <!-- Left Panel - Input -->
+      <div class="col-lg-6">
+        <div class="builder-card">
+          <div class="card-header-custom">
+            <div class="header-icon">
+              <i class="bi bi-pencil-square"></i>
+            </div>
+            <div>
+              <h5 class="mb-0">Entrada</h5>
+              <small class="text-muted">Configure seu prompt</small>
+            </div>
+          </div>
+
+          <div class="card-body-custom">
+            <!-- Profile Selector -->
+            <div class="form-group mb-4">
+              <label class="form-label-custom">
+                <i class="bi bi-person-badge"></i> Perfil (Persona)
+                <button type="button" class="btn-add-profile" id="btnAddProfile" title="Criar novo perfil">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </label>
+              <div class="profile-grid" id="profileGrid">
+                <button type="button" class="profile-btn active" data-profile="fullstack">
+                  <i class="bi bi-code-slash"></i>
+                  <span>Full-Stack</span>
+                </button>
+                <button type="button" class="profile-btn" data-profile="devops">
+                  <i class="bi bi-cloud-arrow-up"></i>
+                  <span>DevOps</span>
+                </button>
+                <button type="button" class="profile-btn" data-profile="copywriter">
+                  <i class="bi bi-pen"></i>
+                  <span>Copywriter</span>
+                </button>
+                <button type="button" class="profile-btn" data-profile="analyst">
+                  <i class="bi bi-graph-up-arrow"></i>
+                  <span>Analyst</span>
+                </button>
+                <button type="button" class="profile-btn" data-profile="pm">
+                  <i class="bi bi-kanban"></i>
+                  <span>PM</span>
+                </button>
+                <button type="button" class="profile-btn" data-profile="ux">
+                  <i class="bi bi-palette"></i>
+                  <span>UX Designer</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Task Type Selector -->
+            <div class="form-group mb-4">
+              <label class="form-label-custom">
+                <i class="bi bi-list-task"></i> Tipo de Tarefa
+              </label>
+              <div class="task-pills" id="taskPills">
+                <button type="button" class="task-pill active" data-task="generate">
+                  <i class="bi bi-plus-circle"></i> Gerar
+                </button>
+                <button type="button" class="task-pill" data-task="debug">
+                  <i class="bi bi-bug"></i> Debug
+                </button>
+                <button type="button" class="task-pill" data-task="review">
+                  <i class="bi bi-eye"></i> Review
+                </button>
+                <button type="button" class="task-pill" data-task="explain">
+                  <i class="bi bi-lightbulb"></i> Explicar
+                </button>
+                <button type="button" class="task-pill" data-task="optimize">
+                  <i class="bi bi-speedometer2"></i> Otimizar
+                </button>
+                <button type="button" class="task-pill" data-task="content">
+                  <i class="bi bi-file-text"></i> Conteúdo
+                </button>
+                <button type="button" class="task-pill" data-task="analyze">
+                  <i class="bi bi-bar-chart"></i> Analisar
+                </button>
+              </div>
+            </div>
+
+            <!-- Natural Language Input -->
+            <div class="form-group mb-4">
+              <label class="form-label-custom">
+                <i class="bi bi-chat-text"></i> Prompt em Linguagem Natural
+              </label>
+              <textarea id="naturalInput" class="form-control-custom" rows="4"
+                placeholder="Ex: Quero debugar este código YAML que está dando timeout para reduzir o tempo de build..."></textarea>
+
+              <!-- Autocomplete Dropdown -->
+              <div class="autocomplete-container" id="autocompleteContainer">
+                <div class="autocomplete-list" id="autocompleteList">
+                  <!-- Suggestions will be injected here -->
+                </div>
+              </div>
+
+              <!-- Quick Suggestions -->
+              <div class="quick-suggestions" id="quickSuggestions">
+                <span class="suggestion-label">Sugestões:</span>
+                <button type="button" class="quick-suggestion" data-text="Crie um componente React para">
+                  <i class="bi bi-lightning"></i> Criar componente
+                </button>
+                <button type="button" class="quick-suggestion" data-text="Corrija o bug no código que">
+                  <i class="bi bi-bug"></i> Corrigir bug
+                </button>
+                <button type="button" class="quick-suggestion" data-text="Explique como funciona">
+                  <i class="bi bi-lightbulb"></i> Explicar
+                </button>
+                <button type="button" class="quick-suggestion" data-text="Otimize a performance de">
+                  <i class="bi bi-speedometer2"></i> Otimizar
+                </button>
+              </div>
+
+              <div class="input-hint">
+                <i class="bi bi-info-circle"></i>
+                Escreva como se estivesse conversando. Use <kbd>Tab</kbd> para aceitar sugestões.
+              </div>
+            </div>
+
+            <!-- Context Fields -->
+            <div class="form-group mb-4">
+              <label class="form-label-custom">
+                <i class="bi bi-code-square"></i> Código/Dados de Entrada (opcional)
+              </label>
+              <textarea id="codeInput" class="form-control-custom code-input" rows="6"
+                placeholder="Cole seu código aqui..."></textarea>
+            </div>
+
+            <!-- Target & Goal -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label-custom">
+                  <i class="bi bi-bullseye"></i> Alvo
+                </label>
+                <input type="text" id="targetInput" class="form-control-custom" placeholder="Ex: pipeline.yaml">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">
+                  <i class="bi bi-trophy"></i> Objetivo
+                </label>
+                <input type="text" id="goalInput" class="form-control-custom" placeholder="Ex: reduzir tempo de build">
+              </div>
+            </div>
+
+            <!-- Environment -->
+            <div class="form-group mb-4">
+              <label class="form-label-custom">
+                <i class="bi bi-gear"></i> Ambiente
+              </label>
+              <div class="env-buttons">
+                <button type="button" class="env-btn" data-env="development">
+                  <i class="bi bi-code"></i> Dev
+                </button>
+                <button type="button" class="env-btn active" data-env="staging">
+                  <i class="bi bi-box"></i> Staging
+                </button>
+                <button type="button" class="env-btn" data-env="production">
+                  <i class="bi bi-rocket"></i> Production
+                </button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <button type="button" class="btn-primary-custom" id="generateBtn">
+                <i class="bi bi-magic"></i> Gerar JSON
+              </button>
+              <button type="button" class="btn-secondary-custom" id="autoDetectBtn">
+                <i class="bi bi-robot"></i> Auto-Detect
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel - Output -->
+      <div class="col-lg-6">
+        <!-- Token Comparison Card -->
+        <div class="builder-card token-card mb-4">
+          <div class="card-header-custom">
+            <div class="header-icon success">
+              <i class="bi bi-graph-down-arrow"></i>
+            </div>
+            <div>
+              <h5 class="mb-0">Economia de Tokens</h5>
+              <small class="text-muted">Comparativo em tempo real</small>
+            </div>
+          </div>
+          <div class="card-body-custom">
+            <!-- Gamification Header -->
+            <div class="gamification-header">
+              <div class="user-level">
+                <div class="level-badge" id="levelBadge">
+                  <span class="level-number" id="levelNumber">1</span>
+                </div>
+                <div class="level-info">
+                  <span class="level-title" id="levelTitle">Iniciante</span>
+                  <div class="xp-bar">
+                    <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+                  </div>
+                  <span class="xp-text" id="xpText">0 / 100 XP</span>
+                </div>
+              </div>
+              <div class="total-savings">
+                <i class="bi bi-piggy-bank-fill"></i>
+                <div class="savings-counter">
+                  <span class="counter-value" id="totalSavedTokens">0</span>
+                  <span class="counter-label">tokens economizados</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Token Comparison -->
+            <div class="token-comparison" id="tokenComparison">
+              <div class="token-item">
+                <div class="token-label">
+                  <i class="bi bi-chat-left-text"></i> Texto Natural
+                </div>
+                <div class="token-bar">
+                  <div class="token-fill natural" id="naturalTokenBar" style="width: 0%"></div>
+                </div>
+                <div class="token-value" id="naturalTokens">0 tokens</div>
+              </div>
+              <div class="token-item">
+                <div class="token-label">
+                  <i class="bi bi-braces"></i> JSON Otimizado
+                </div>
+                <div class="token-bar">
+                  <div class="token-fill json" id="jsonTokenBar" style="width: 0%"></div>
+                </div>
+                <div class="token-value" id="jsonTokens">0 tokens</div>
+              </div>
+
+              <!-- Savings Display with Animation -->
+              <div class="savings-display gamified" id="savingsDisplay">
+                <div class="savings-main">
+                  <span class="savings-label">Economia desta sessão:</span>
+                  <span class="savings-value pulse" id="savingsValue">--%</span>
+                </div>
+                <div class="savings-tokens">
+                  <i class="bi bi-lightning-charge"></i>
+                  <span id="savedTokensNow">+0 tokens</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Achievements Row -->
+            <div class="achievements-row" id="achievementsRow">
+              <div class="achievement locked" data-badge="first-save" title="Primeira Economia">
+                <i class="bi bi-1-circle"></i>
+              </div>
+              <div class="achievement locked" data-badge="streak-3" title="3 Prompts Seguidos">
+                <i class="bi bi-fire"></i>
+              </div>
+              <div class="achievement locked" data-badge="save-100" title="100 Tokens Economizados">
+                <i class="bi bi-coin"></i>
+              </div>
+              <div class="achievement locked" data-badge="save-500" title="500 Tokens Economizados">
+                <i class="bi bi-gem"></i>
+              </div>
+              <div class="achievement locked" data-badge="save-1000" title="1000 Tokens Economizados">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <div class="achievement locked" data-badge="level-5" title="Nível 5">
+                <i class="bi bi-star-fill"></i>
+              </div>
+              <div class="achievement locked" data-badge="compact-master" title="Mestre do Compact">
+                <i class="bi bi-lightning-charge"></i>
+              </div>
+              <div class="achievement locked" data-badge="explorer" title="Explorador de Perfis">
+                <i class="bi bi-compass"></i>
+              </div>
+            </div>
+
+            <!-- Streak Counter -->
+            <div class="streak-counter" id="streakCounter">
+              <i class="bi bi-fire"></i>
+              <span class="streak-value" id="streakValue">0</span>
+              <span class="streak-label">streak</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Tabs -->
+        <div class="builder-card output-card">
+          <div class="card-header-custom">
+            <div class="output-tabs">
+              <button type="button" class="output-tab active" data-tab="system">
+                <i class="bi bi-cpu"></i> System
+              </button>
+              <button type="button" class="output-tab" data-tab="user">
+                <i class="bi bi-person"></i> User
+              </button>
+              <button type="button" class="output-tab" data-tab="full">
+                <i class="bi bi-file-earmark-code"></i> Full
+              </button>
+              <button type="button" class="output-tab" data-tab="compact">
+                <i class="bi bi-lightning-charge"></i> Compact
+              </button>
+              <button type="button" class="output-tab" data-tab="snippet">
+                <i class="bi bi-terminal"></i> Snippet
+              </button>
+            </div>
+          </div>
+          <div class="card-body-custom">
+            <div class="output-content">
+              <!-- System Output -->
+              <div class="tab-content active" id="tabSystem">
+                <div class="code-output" id="systemOutput">
+                  <pre><code class="language-json">{
+  "profile": {
+    "role": "Senior_FullStack_Developer",
+    "capabilities": ["React", "Node.js", "TypeScript"],
+    "tone": { "style": "technical", "conciseness": "medium" }
+  }
+}</code></pre>
+                </div>
+              </div>
+              <!-- User Output -->
+              <div class="tab-content" id="tabUser">
+                <div class="code-output" id="userOutput">
+                  <pre><code class="language-json">// Clique em "Gerar JSON" para ver o resultado</code></pre>
+                </div>
+              </div>
+              <!-- Full Payload -->
+              <div class="tab-content" id="tabFull">
+                <div class="code-output" id="fullOutput">
+                  <pre><code class="language-json">// Payload completo aparecerá aqui</code></pre>
+                </div>
+              </div>
+              <!-- Ultra-Compact -->
+              <div class="tab-content" id="tabCompact">
+                <div class="compact-comparison">
+                  <div class="compact-header">
+                    <span class="compact-badge"><i class="bi bi-lightning-charge"></i> Ultra-Compact Mode</span>
+                    <span class="compact-savings" id="compactSavings">~40% menos tokens</span>
+                  </div>
+                  <div class="code-output" id="compactOutput">
+                    <pre><code class="language-json">// Formato ultra-compacto aparecerá aqui</code></pre>
+                  </div>
+
+                  <!-- Token Tips -->
+                  <div class="token-tips" id="tokenTips">
+                    <h6><i class="bi bi-lightbulb"></i> Dicas de Economia</h6>
+                    <div class="tips-list">
+                      <!-- Tips will be injected here -->
+                    </div>
+                  </div>
+
+                  <!-- Shortcuts Reference -->
+                  <div class="shortcuts-ref">
+                    <h6><i class="bi bi-command"></i> Atalhos Rápidos</h6>
+                    <div class="shortcuts-grid">
+                      <code>gen:code [alvo]</code>
+                      <code>fix:bug [erro]</code>
+                      <code>rev:sec [código]</code>
+                      <code>opt:perf [função]</code>
+                      <code>exp:how [conceito]</code>
+                      <code>sum:doc [texto]</code>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Snippet -->
+              <div class="tab-content" id="tabSnippet">
+                <div class="snippet-language mb-3">
+                  <button type="button" class="snippet-btn active" data-lang="javascript">
+                    <i class="bi bi-filetype-js"></i> JavaScript
+                  </button>
+                  <button type="button" class="snippet-btn" data-lang="python">
+                    <i class="bi bi-filetype-py"></i> Python
+                  </button>
+                  <button type="button" class="snippet-btn" data-lang="curl">
+                    <i class="bi bi-terminal"></i> cURL
+                  </button>
+                </div>
+                <div class="code-output" id="snippetOutput">
+                  <pre><code class="language-javascript">// Selecione uma linguagem e gere o prompt</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Copy Button -->
+            <div class="copy-actions">
+              <button type="button" class="btn-copy" id="copyBtn">
+                <i class="bi bi-clipboard"></i> Copiar
+              </button>
+              <button type="button" class="btn-copy minify" id="copyMinifiedBtn">
+                <i class="bi bi-file-zip"></i> Copiar Minificado
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Validation Card -->
+        <div class="builder-card validation-card mt-4" id="validationCard" style="display: none;">
+          <div class="card-header-custom">
+            <div class="header-icon warning">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <div>
+              <h5 class="mb-0">Validação</h5>
+              <small class="text-muted">Qualidade do prompt</small>
+            </div>
+          </div>
+          <div class="card-body-custom">
+            <div class="validation-score" id="validationScore">
+              <div class="score-circle">
+                <span class="score-value">--</span>
+              </div>
+              <div class="score-label">Score</div>
+            </div>
+            <div class="validation-messages" id="validationMessages">
+              <!-- Messages will be injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profiles Gallery Section -->
+    <section class="profiles-section mt-5">
+      <div class="section-header text-center mb-4">
+        <h2 class="gradient-text">Perfis Disponíveis</h2>
+        <p class="text-muted">Escolha o perfil ideal para sua necessidade</p>
+      </div>
+      <div class="row g-4" id="profilesGallery">
+        <!-- Profiles will be injected here -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Criar/Editar Perfil -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title">
+          <div class="modal-icon">
+            <i class="bi bi-person-plus"></i>
+          </div>
+          <div>
+            <h4 id="modalTitle">Criar Novo Perfil</h4>
+            <small class="text-muted">Configure a persona do assistente</small>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeModal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="profileForm">
+          <!-- Basic Info -->
+          <div class="form-section">
+            <h6 class="section-title"><i class="bi bi-info-circle"></i> Informações Básicas</h6>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">Nome (identificador)</label>
+                <input type="text" id="profileName" class="form-control-custom" placeholder="ex: frontend-senior"
+                  pattern="^[a-z0-9_-]+$" required>
+                <small class="text-muted">Apenas letras minúsculas, números, - e _</small>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Nome de Exibição</label>
+                <input type="text" id="profileDisplayName" class="form-control-custom"
+                  placeholder="ex: Senior Frontend Developer" required>
+              </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+              <div class="col-md-6">
+                <label class="form-label-custom">Role (Função)</label>
+                <input type="text" id="profileRole" class="form-control-custom"
+                  placeholder="ex: Senior_Frontend_Developer" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Ícone</label>
+                <select id="profileIcon" class="form-control-custom">
+                  <option value="bi-person">👤 Pessoa</option>
+                  <option value="bi-code-slash">💻 Código</option>
+                  <option value="bi-cloud-arrow-up">☁️ Cloud</option>
+                  <option value="bi-pen">✍️ Escrita</option>
+                  <option value="bi-graph-up-arrow">📈 Gráfico</option>
+                  <option value="bi-kanban">📋 Kanban</option>
+                  <option value="bi-palette">🎨 Design</option>
+                  <option value="bi-shield-check">🛡️ Segurança</option>
+                  <option value="bi-database">🗄️ Database</option>
+                  <option value="bi-robot">🤖 AI/Bot</option>
+                  <option value="bi-megaphone">📢 Marketing</option>
+                  <option value="bi-briefcase">💼 Negócios</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capabilities -->
+          <div class="form-section">
+            <h6 class="section-title"><i class="bi bi-gear"></i> Capacidades</h6>
+
+            <label class="form-label-custom">Habilidades (separadas por vírgula)</label>
+            <input type="text" id="profileCapabilities" class="form-control-custom"
+              placeholder="ex: React, TypeScript, GraphQL, Testing">
+            <small class="text-muted">Lista de tecnologias ou habilidades do perfil</small>
+          </div>
+
+          <!-- Tone -->
+          <div class="form-section">
+            <h6 class="section-title"><i class="bi bi-chat-dots"></i> Tom de Comunicação</h6>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label-custom">Estilo</label>
+                <select id="profileStyle" class="form-control-custom">
+                  <option value="technical">Técnico</option>
+                  <option value="creative">Criativo</option>
+                  <option value="analytical">Analítico</option>
+                  <option value="strategic">Estratégico</option>
+                  <option value="engaging">Engajador</option>
+                  <option value="professional">Profissional</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-custom">Concisão</label>
+                <select id="profileConciseness" class="form-control-custom">
+                  <option value="low">Baixa (detalhado)</option>
+                  <option value="medium" selected>Média</option>
+                  <option value="high">Alta (direto)</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label-custom">Humor</label>
+                <select id="profileHumor" class="form-control-custom">
+                  <option value="false" selected>Não</option>
+                  <option value="true">Sim</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Constraints -->
+          <div class="form-section">
+            <h6 class="section-title"><i class="bi bi-shield-exclamation"></i> Restrições</h6>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">Idioma</label>
+                <select id="profileLanguage" class="form-control-custom">
+                  <option value="pt-BR" selected>Português (BR)</option>
+                  <option value="en-US">English (US)</option>
+                  <option value="es">Español</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Tamanho Máximo</label>
+                <select id="profileMaxLength" class="form-control-custom">
+                  <option value="short">Curto</option>
+                  <option value="medium" selected>Médio</option>
+                  <option value="long">Longo</option>
+                  <option value="flexible">Flexível</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <label class="form-label-custom">Proibições (separadas por vírgula)</label>
+              <input type="text" id="profileForbidden" class="form-control-custom"
+                placeholder="ex: deprecated_patterns, security_risks">
+              <small class="text-muted">O que o assistente deve evitar</small>
+            </div>
+          </div>
+
+          <!-- Gradient Color -->
+          <div class="form-section">
+            <h6 class="section-title"><i class="bi bi-palette2"></i> Cor do Card</h6>
+            <div class="gradient-picker" id="gradientPicker">
+              <button type="button" class="gradient-option active"
+                data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)"></button>
+              <button type="button" class="gradient-option"
+                data-gradient="linear-gradient(135deg, #667eea 0%, #f093fb 100%)"></button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary-custom" id="cancelProfile">
+          <i class="bi bi-x"></i> Cancelar
+        </button>
+        <button type="button" class="btn-primary-custom" id="saveProfile">
+          <i class="bi bi-check-lg"></i> Salvar Perfil
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    'use strict';
+
+    console.log('[PromptBuilder] Initializing...');
+
+    // State
+    let state = {
+      profile: 'fullstack',
+      taskType: 'generate',
+      environment: 'staging',
+      snippetLang: 'javascript',
+      currentPayload: null
+    };
+
+    // Gamification State (persisted in localStorage)
+    let gameState = {
+      level: 1,
+      xp: 0,
+      totalSavedTokens: 0,
+      streak: 0,
+      lastSaveTime: null,
+      profilesUsed: new Set(),
+      compactUsed: false,
+      achievements: {
+        'first-save': false,
+        'streak-3': false,
+        'save-100': false,
+        'save-500': false,
+        'save-1000': false,
+        'level-5': false,
+        'compact-master': false,
+        'explorer': false
+      }
+    };
+
+    // Level thresholds
+    const LEVELS = [
+      { level: 1, title: 'Iniciante', xpRequired: 0 },
+      { level: 2, title: 'Aprendiz', xpRequired: 100 },
+      { level: 3, title: 'Praticante', xpRequired: 250 },
+      { level: 4, title: 'Especialista', xpRequired: 500 },
+      { level: 5, title: 'Mestre', xpRequired: 1000 },
+      { level: 6, title: 'Guru', xpRequired: 2000 },
+      { level: 7, title: 'Lenda', xpRequired: 5000 },
+      { level: 8, title: 'Supremo', xpRequired: 10000 }
+    ];
+
+    // Load game state from localStorage
+    function loadGameState() {
+      try {
+        const saved = localStorage.getItem('promptBuilder_gameState');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          gameState = {
+            ...gameState,
+            ...parsed,
+            profilesUsed: new Set(parsed.profilesUsed || [])
+          };
+        }
+      } catch (e) {
+        console.warn('[Gamification] Could not load game state:', e);
+      }
+    }
+
+    // Save game state to localStorage
+    function saveGameState() {
+      try {
+        const toSave = {
+          ...gameState,
+          profilesUsed: Array.from(gameState.profilesUsed)
+        };
+        localStorage.setItem('promptBuilder_gameState', JSON.stringify(toSave));
+      } catch (e) {
+        console.warn('[Gamification] Could not save game state:', e);
+      }
+    }
+
+    // DOM Elements reference (will be populated in init)
+    let elements = {};
+
+    // Debounce helper
+    let debounceTimer = null;
+    function debounce(func, delay = 300) {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(func, delay);
+    }
+
+    // Get DOM elements
+    function getElements() {
+      elements = {
+        profileGrid: document.getElementById('profileGrid'),
+        taskPills: document.getElementById('taskPills'),
+        naturalInput: document.getElementById('naturalInput'),
+        codeInput: document.getElementById('codeInput'),
+        targetInput: document.getElementById('targetInput'),
+        goalInput: document.getElementById('goalInput'),
+        generateBtn: document.getElementById('generateBtn'),
+        autoDetectBtn: document.getElementById('autoDetectBtn'),
+        copyBtn: document.getElementById('copyBtn'),
+        copyMinifiedBtn: document.getElementById('copyMinifiedBtn'),
+        systemOutput: document.getElementById('systemOutput'),
+        userOutput: document.getElementById('userOutput'),
+        fullOutput: document.getElementById('fullOutput'),
+        snippetOutput: document.getElementById('snippetOutput'),
+        naturalTokens: document.getElementById('naturalTokens'),
+        jsonTokens: document.getElementById('jsonTokens'),
+        naturalTokenBar: document.getElementById('naturalTokenBar'),
+        jsonTokenBar: document.getElementById('jsonTokenBar'),
+        savingsValue: document.getElementById('savingsValue'),
+        validationCard: document.getElementById('validationCard'),
+        validationScore: document.getElementById('validationScore'),
+        validationMessages: document.getElementById('validationMessages'),
+        profilesGallery: document.getElementById('profilesGallery')
+      };
+
+      // Debug: check if elements are found
+      console.log('[PromptBuilder] Elements found:', {
+        generateBtn: !!elements.generateBtn,
+        naturalInput: !!elements.naturalInput,
+        systemOutput: !!elements.systemOutput
+      });
+
+      return elements;
+    }
+
+    // Initialize event listeners
+    function initEventListeners() {
+      console.log('[PromptBuilder] Setting up event listeners...');
+
+      if (!elements.profileGrid) {
+        console.error('[PromptBuilder] profileGrid not found!');
+        return;
+      }
+
+      // Profile selection
+      elements.profileGrid.querySelectorAll('.profile-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          elements.profileGrid.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          state.profile = this.dataset.profile;
+          console.log('[PromptBuilder] Profile changed to:', state.profile);
+          updateSystemPrompt();
+          generatePromptSilent();
+        });
+      });
+
+      // Task selection
+      if (elements.taskPills) {
+        elements.taskPills.querySelectorAll('.task-pill').forEach(pill => {
+          pill.addEventListener('click', function () {
+            elements.taskPills.querySelectorAll('.task-pill').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            state.taskType = this.dataset.task;
+            console.log('[PromptBuilder] Task changed to:', state.taskType);
+            generatePromptSilent();
+          });
+        });
+      }
+
+      // Environment selection
+      document.querySelectorAll('.env-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          state.environment = this.dataset.env;
+          console.log('[PromptBuilder] Environment changed to:', state.environment);
+          generatePromptSilent();
+        });
+      });
+
+      // Output tabs
+      document.querySelectorAll('.output-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.output-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          const tabId = 'tab' + capitalize(this.dataset.tab);
+          const tabContent = document.getElementById(tabId);
+          if (tabContent) tabContent.classList.add('active');
+        });
+      });
+
+      // Snippet language selection
+      document.querySelectorAll('.snippet-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.snippet-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          state.snippetLang = this.dataset.lang;
+          updateSnippet();
+        });
+      });
+
+      // Initialize autocomplete
+      initAutocomplete();
+
+      // Quick suggestions
+      document.querySelectorAll('.quick-suggestion').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const text = this.dataset.text;
+          if (elements.naturalInput) {
+            elements.naturalInput.value = text + ' ';
+            elements.naturalInput.focus();
+            elements.naturalInput.setSelectionRange(text.length + 1, text.length + 1);
+            debounce(() => generatePromptSilent(), 300);
+          }
+        });
+      });
+
+      // Generate button
+      if (elements.generateBtn) {
+        elements.generateBtn.addEventListener('click', function () {
+          console.log('[PromptBuilder] Generate button clicked');
+          generatePrompt();
+        });
+      } else {
+        console.error('[PromptBuilder] Generate button not found!');
+      }
+
+      // Auto-detect button
+      if (elements.autoDetectBtn) {
+        elements.autoDetectBtn.addEventListener('click', function () {
+          console.log('[PromptBuilder] Auto-detect button clicked');
+          autoDetect();
+        });
+      }
+
+      // Copy buttons
+      if (elements.copyBtn) {
+        elements.copyBtn.addEventListener('click', () => copyToClipboard(false));
+      }
+      if (elements.copyMinifiedBtn) {
+        elements.copyMinifiedBtn.addEventListener('click', () => copyToClipboard(true));
+      }
+
+      // Real-time updates on all input fields
+      if (elements.naturalInput) {
+        elements.naturalInput.addEventListener('input', function () {
+          updateTokenEstimation();
+          debounce(generatePromptSilent, 500);
+        });
+      }
+
+      if (elements.codeInput) {
+        elements.codeInput.addEventListener('input', function () {
+          debounce(generatePromptSilent, 500);
+        });
+      }
+
+      if (elements.targetInput) {
+        elements.targetInput.addEventListener('input', function () {
+          debounce(generatePromptSilent, 300);
+        });
+      }
+
+      if (elements.goalInput) {
+        elements.goalInput.addEventListener('input', function () {
+          debounce(generatePromptSilent, 300);
+        });
+      }
+
+      console.log('[PromptBuilder] Event listeners set up complete');
+    }
+
+    // Capitalize first letter
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    // Update system prompt display
+    function updateSystemPrompt() {
+      if (!window.promptEngine) {
+        console.warn('[PromptBuilder] promptEngine not available');
+        return;
+      }
+
+      const profile = window.promptEngine.getProfile(state.profile);
+      if (elements.systemOutput) {
+        const codeEl = elements.systemOutput.querySelector('code');
+        if (codeEl) {
+          codeEl.textContent = JSON.stringify(profile, null, 2);
+        }
+      }
+    }
+
+    // Generate prompt (with toast notification)
+    function generatePrompt() {
+      console.log('[PromptBuilder] generatePrompt called');
+      generatePromptSilent();
+      if (window.core && window.core.toast) {
+        window.core.toast('Prompt JSON gerado com sucesso!', 'success');
+      }
+    }
+
+    // Generate prompt silently (for real-time updates)
+    function generatePromptSilent() {
+      if (!window.promptEngine) {
+        console.warn('[PromptBuilder] promptEngine not loaded yet');
+        return;
+      }
+
+      console.log('[PromptBuilder] Generating prompt...', state);
+
+      const naturalText = elements.naturalInput ? elements.naturalInput.value : '';
+      const codeInput = elements.codeInput ? elements.codeInput.value : '';
+      const target = elements.targetInput ? elements.targetInput.value : '';
+      const goal = elements.goalInput ? elements.goalInput.value : '';
+
+      try {
+        // Create payload
+        const payload = window.promptEngine.createPayload({
+          profile: state.profile,
+          taskType: state.taskType,
+          target: target,
+          goal: goal,
+          userRequest: naturalText,
+          context: {
+            input: codeInput,
+            environment: state.environment
+          }
+        });
+
+        state.currentPayload = payload;
+        console.log('[PromptBuilder] Payload created:', payload);
+
+        // Update outputs
+        if (elements.systemOutput) {
+          const codeEl = elements.systemOutput.querySelector('code');
+          if (codeEl) codeEl.textContent = JSON.stringify(payload.system, null, 2);
+        }
+
+        if (elements.userOutput) {
+          const codeEl = elements.userOutput.querySelector('code');
+          if (codeEl) codeEl.textContent = JSON.stringify(payload.user, null, 2);
+        }
+
+        if (elements.fullOutput) {
+          const codeEl = elements.fullOutput.querySelector('code');
+          if (codeEl) codeEl.textContent = JSON.stringify(payload, null, 2);
+        }
+
+        // Update snippet
+        updateSnippet();
+
+        // Update token comparison
+        if (naturalText) {
+          const comparison = window.promptEngine.compareTokenSavings(naturalText, payload);
+          updateTokenDisplay(comparison);
+        }
+
+        // Update Ultra-Compact tab
+        updateCompactTab({
+          profile: state.profile,
+          taskType: state.taskType,
+          target: target,
+          goal: goal,
+          userRequest: naturalText,
+          context: {
+            input: codeInput,
+            environment: state.environment
+          }
+        }, payload);
+
+        // Validate
+        const validation = window.promptEngine.validate(payload.user);
+        showValidation(validation);
+
+      } catch (error) {
+        console.error('[PromptBuilder] Error generating prompt:', error);
+      }
+    }
+
+    // Update Ultra-Compact tab
+    function updateCompactTab(options, fullPayload) {
+      if (!window.promptEngine) return;
+
+      try {
+        // Generate compact payload
+        const compactPayload = window.promptEngine.createUltraCompactPayload(options);
+
+        // Update compact output
+        const compactOutput = document.getElementById('compactOutput');
+        if (compactOutput) {
+          const codeEl = compactOutput.querySelector('code');
+          if (codeEl) codeEl.textContent = JSON.stringify(compactPayload, null, 2);
+        }
+
+        // Calculate and show savings
+        const fullTokens = window.promptEngine.estimateTokens(fullPayload).estimated_tokens;
+        const compactTokens = window.promptEngine.estimateTokens(compactPayload).estimated_tokens;
+        const savingsPercent = ((1 - compactTokens / fullTokens) * 100).toFixed(0);
+
+        const savingsEl = document.getElementById('compactSavings');
+        if (savingsEl) {
+          savingsEl.textContent = `~${savingsPercent}% menos tokens (${compactTokens} vs ${fullTokens})`;
+        }
+
+        // Get and display tips
+        const tips = window.promptEngine.getTokenSavingTips(fullPayload);
+        const tipsList = document.querySelector('#tokenTips .tips-list');
+        if (tipsList) {
+          tipsList.innerHTML = tips.map(tip => `
+            <div class="tip-item ${tip.type}">
+              <i class="bi ${tip.icon}"></i>
+              <span>${tip.message}</span>
+              ${tip.savings ? `<span class="tip-savings">${tip.savings}</span>` : ''}
+            </div>
+          `).join('');
+        }
+
+      } catch (error) {
+        console.error('[PromptBuilder] Error updating compact tab:', error);
+      }
+    }
+
+    // Auto-detect from natural language
+    function autoDetect() {
+      if (!window.promptEngine) return;
+
+      const naturalText = elements.naturalInput ? elements.naturalInput.value : '';
+      if (!naturalText.trim()) {
+        if (window.core && window.core.toast) {
+          window.core.toast('Digite um prompt em linguagem natural', 'warning');
+        }
+        return;
+      }
+
+      const detected = window.promptEngine.textToJson(naturalText, {
+        profile: state.profile,
+        autoDetect: true
+      });
+
+      console.log('[PromptBuilder] Auto-detected:', detected);
+
+      // Update form fields from detected values
+      if (detected.task) {
+        // Find and activate detected task
+        if (elements.taskPills) {
+          const taskBtn = elements.taskPills.querySelector(`[data-task="${detected.task.action}"]`);
+          if (taskBtn) {
+            elements.taskPills.querySelectorAll('.task-pill').forEach(p => p.classList.remove('active'));
+            taskBtn.classList.add('active');
+            state.taskType = detected.task.action;
+          }
+        }
+
+        if (detected.task.target && elements.targetInput) {
+          elements.targetInput.value = detected.task.target;
+        }
+        if (detected.task.goal && elements.goalInput) {
+          elements.goalInput.value = detected.task.goal;
+        }
+      }
+
+      if (detected.context && detected.context.environment) {
+        const envBtn = document.querySelector(`[data-env="${detected.context.environment}"]`);
+        if (envBtn) {
+          document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+          envBtn.classList.add('active');
+          state.environment = detected.context.environment;
+        }
+      }
+
+      if (window.core && window.core.toast) {
+        window.core.toast('Campos preenchidos automaticamente!', 'info');
+      }
+
+      // Auto generate after detection
+      generatePrompt();
+    }
+
+    // Update snippet output
+    function updateSnippet() {
+      if (!state.currentPayload || !window.promptEngine) return;
+
+      const snippet = window.promptEngine.generateSnippet(state.currentPayload, state.snippetLang);
+      if (elements.snippetOutput) {
+        const codeEl = elements.snippetOutput.querySelector('code');
+        if (codeEl) {
+          codeEl.textContent = snippet;
+          codeEl.className = `language-${state.snippetLang}`;
+        }
+      }
+    }
+
+
+    // Update token display with gamification
+    function updateTokenDisplay(comparison) {
+      const naturalTokens = comparison.natural_text.estimated_tokens;
+      const jsonTokens = comparison.json_minified.estimated_tokens;
+      const maxTokens = Math.max(naturalTokens, jsonTokens);
+      const savedTokens = naturalTokens - jsonTokens;
+      const savingsPercent = parseFloat(comparison.savings.percentage) || 0;
+
+      if (elements.naturalTokens) {
+        elements.naturalTokens.textContent = `${naturalTokens} tokens`;
+      }
+      if (elements.jsonTokens) {
+        elements.jsonTokens.textContent = `${jsonTokens} tokens`;
+      }
+      if (elements.naturalTokenBar) {
+        elements.naturalTokenBar.style.width = `${(naturalTokens / maxTokens) * 100}%`;
+      }
+      if (elements.jsonTokenBar) {
+        elements.jsonTokenBar.style.width = `${(jsonTokens / maxTokens) * 100}%`;
+      }
+      if (elements.savingsValue) {
+        elements.savingsValue.textContent = comparison.savings.percentage;
+        elements.savingsValue.classList.add('savings-animate');
+        setTimeout(() => elements.savingsValue.classList.remove('savings-animate'), 500);
+      }
+
+      // Update gamification elements
+      const savedTokensNow = document.getElementById('savedTokensNow');
+      if (savedTokensNow && savedTokens > 0) {
+        savedTokensNow.textContent = `+${savedTokens} tokens`;
+      }
+
+      // Award XP and update gamification (only if actual savings)
+      if (savedTokens > 0) {
+        awardTokenSavings(savedTokens, savingsPercent);
+      }
+    }
+
+    // ============================================
+    // GAMIFICATION FUNCTIONS
+    // ============================================
+
+    // Award XP for saving tokens
+    function awardTokenSavings(savedTokens, savingsPercent) {
+      const now = Date.now();
+      const timeSinceLastSave = gameState.lastSaveTime ? now - gameState.lastSaveTime : 0;
+
+      // Calculate XP: base + bonus for higher savings
+      let xpEarned = Math.floor(savedTokens / 5); // 1 XP per 5 tokens saved
+      if (savingsPercent >= 40) xpEarned += 5; // Bonus for 40%+ savings
+      if (savingsPercent >= 50) xpEarned += 10; // Extra bonus for 50%+
+
+      // Streak bonus
+      if (timeSinceLastSave > 0 && timeSinceLastSave < 60000) { // Within 1 minute
+        gameState.streak++;
+        xpEarned += gameState.streak * 2; // Streak XP bonus
+      } else if (timeSinceLastSave > 300000) { // More than 5 minutes
+        gameState.streak = 1;
+      } else {
+        gameState.streak = Math.max(1, gameState.streak);
+      }
+
+      // Update state
+      gameState.xp += xpEarned;
+      gameState.totalSavedTokens += savedTokens;
+      gameState.lastSaveTime = now;
+      gameState.profilesUsed.add(state.profile);
+
+      // Check for level up
+      checkLevelUp();
+
+      // Check achievements
+      checkAchievements();
+
+      // Update UI
+      updateGamificationUI();
+
+      // Save state
+      saveGameState();
+    }
+
+    // Check for level up
+    function checkLevelUp() {
+      const currentLevelData = LEVELS[gameState.level - 1];
+      const nextLevelData = LEVELS[gameState.level];
+
+      if (nextLevelData && gameState.xp >= nextLevelData.xpRequired) {
+        gameState.level++;
+        showLevelUpNotification(gameState.level, nextLevelData.title);
+        checkLevelUp(); // Check for multiple level ups
+      }
+    }
+
+    // Check achievements
+    function checkAchievements() {
+      const newAchievements = [];
+
+      // First save
+      if (!gameState.achievements['first-save'] && gameState.totalSavedTokens > 0) {
+        gameState.achievements['first-save'] = true;
+        newAchievements.push({ id: 'first-save', name: 'Primeira Economia!' });
+      }
+
+      // Streak 3
+      if (!gameState.achievements['streak-3'] && gameState.streak >= 3) {
+        gameState.achievements['streak-3'] = true;
+        newAchievements.push({ id: 'streak-3', name: 'Em Chamas! 🔥' });
+      }
+
+      // 100 tokens saved
+      if (!gameState.achievements['save-100'] && gameState.totalSavedTokens >= 100) {
+        gameState.achievements['save-100'] = true;
+        newAchievements.push({ id: 'save-100', name: '100 Tokens Economizados!' });
+      }
+
+      // 500 tokens saved
+      if (!gameState.achievements['save-500'] && gameState.totalSavedTokens >= 500) {
+        gameState.achievements['save-500'] = true;
+        newAchievements.push({ id: 'save-500', name: 'Economizador Pro!' });
+      }
+
+      // 1000 tokens saved
+      if (!gameState.achievements['save-1000'] && gameState.totalSavedTokens >= 1000) {
+        gameState.achievements['save-1000'] = true;
+        newAchievements.push({ id: 'save-1000', name: 'Troféu de Ouro! 🏆' });
+      }
+
+      // Level 5
+      if (!gameState.achievements['level-5'] && gameState.level >= 5) {
+        gameState.achievements['level-5'] = true;
+        newAchievements.push({ id: 'level-5', name: 'Mestre do Prompt!' });
+      }
+
+      // Explorer (5+ profiles used)
+      if (!gameState.achievements['explorer'] && gameState.profilesUsed.size >= 5) {
+        gameState.achievements['explorer'] = true;
+        newAchievements.push({ id: 'explorer', name: 'Explorador de Perfis!' });
+      }
+
+      // Show achievement notifications
+      newAchievements.forEach((achievement, index) => {
+        setTimeout(() => showAchievementNotification(achievement), index * 1500);
+      });
+    }
+
+    // Update gamification UI elements
+    function updateGamificationUI() {
+      // Level badge
+      const levelNumber = document.getElementById('levelNumber');
+      const levelTitle = document.getElementById('levelTitle');
+      if (levelNumber) levelNumber.textContent = gameState.level;
+      if (levelTitle) {
+        const levelData = LEVELS[gameState.level - 1] || LEVELS[LEVELS.length - 1];
+        levelTitle.textContent = levelData.title;
+      }
+
+      // XP bar
+      const xpFill = document.getElementById('xpFill');
+      const xpText = document.getElementById('xpText');
+      if (xpFill && xpText) {
+        const currentLevel = LEVELS[gameState.level - 1];
+        const nextLevel = LEVELS[gameState.level] || { xpRequired: currentLevel.xpRequired + 1000 };
+        const xpInLevel = gameState.xp - currentLevel.xpRequired;
+        const xpForLevel = nextLevel.xpRequired - currentLevel.xpRequired;
+        const progress = Math.min((xpInLevel / xpForLevel) * 100, 100);
+        xpFill.style.width = `${progress}%`;
+        xpText.textContent = `${gameState.xp} / ${nextLevel.xpRequired} XP`;
+      }
+
+      // Total saved tokens
+      const totalSavedTokens = document.getElementById('totalSavedTokens');
+      if (totalSavedTokens) {
+        animateNumber(totalSavedTokens, gameState.totalSavedTokens);
+      }
+
+      // Streak
+      const streakCounter = document.getElementById('streakCounter');
+      const streakValue = document.getElementById('streakValue');
+      if (streakCounter && streakValue) {
+        streakValue.textContent = gameState.streak;
+        if (gameState.streak >= 2) {
+          streakCounter.classList.add('active');
+        } else {
+          streakCounter.classList.remove('active');
+        }
+      }
+
+      // Achievements
+      Object.entries(gameState.achievements).forEach(([id, unlocked]) => {
+        const badge = document.querySelector(`.achievement[data-badge="${id}"]`);
+        if (badge) {
+          badge.classList.toggle('locked', !unlocked);
+          badge.classList.toggle('unlocked', unlocked);
+        }
+      });
+    }
+
+    // Animate number counting
+    function animateNumber(element, target) {
+      const current = parseInt(element.textContent) || 0;
+      if (current === target) return;
+
+      const diff = target - current;
+      const steps = 20;
+      const stepValue = diff / steps;
+      let step = 0;
+
+      const animate = () => {
+        step++;
+        const value = Math.round(current + stepValue * step);
+        element.textContent = value;
+        if (step < steps) {
+          requestAnimationFrame(animate);
+        } else {
+          element.textContent = target;
+        }
+      };
+
+      requestAnimationFrame(animate);
+    }
+
+    // Show level up notification
+    function showLevelUpNotification(level, title) {
+      // Create notification
+      const notification = document.createElement('div');
+      notification.className = 'level-up-notification';
+      notification.innerHTML = `
+        <h3>🎉 Level Up!</h3>
+        <p>Você alcançou o nível ${level}: <strong>${title}</strong></p>
+      `;
+      document.body.appendChild(notification);
+
+      // Trigger animation
+      setTimeout(() => notification.classList.add('show'), 50);
+
+      // Create confetti
+      createConfetti();
+
+      // Remove after 3 seconds
+      setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 500);
+      }, 3000);
+
+      // Toast notification
+      if (window.core?.toast) {
+        window.core.toast(`🎉 Level Up! Você é agora um ${title}!`, 'success');
+      }
+    }
+
+    // Show achievement notification
+    function showAchievementNotification(achievement) {
+      // Unlock badge animation
+      const badge = document.querySelector(`.achievement[data-badge="${achievement.id}"]`);
+      if (badge) {
+        badge.classList.remove('locked');
+        badge.classList.add('unlocked');
+      }
+
+      // Toast
+      if (window.core?.toast) {
+        window.core.toast(`🏆 Conquista: ${achievement.name}`, 'success');
+      }
+
+      // Small confetti burst
+      createConfetti(10);
+    }
+
+    // Create confetti effect
+    function createConfetti(count = 30) {
+      const colors = ['#667eea', '#f59e0b', '#10b981', '#ec4899', '#06b6d4', '#8b5cf6'];
+
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = `${Math.random() * 100}vw`;
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDuration = `${2 + Math.random() * 2}s`;
+          document.body.appendChild(confetti);
+
+          // Remove after animation
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 50);
+      }
+    }
+
+    // ============================================
+    // AUTOCOMPLETE FUNCTIONS
+    // ============================================
+
+    // Suggestion database
+    const SUGGESTIONS = {
+      starters: [
+        { text: 'Crie um componente React para', icon: 'bi-file-code', desc: 'Componente React', shortcut: 'gen:code' },
+        { text: 'Corrija o bug no código que', icon: 'bi-bug', desc: 'Debug', shortcut: 'fix:bug' },
+        { text: 'Explique como funciona', icon: 'bi-lightbulb', desc: 'Explicação', shortcut: 'exp:how' },
+        { text: 'Otimize a performance de', icon: 'bi-speedometer2', desc: 'Otimização', shortcut: 'opt:perf' },
+        { text: 'Revise a segurança do código', icon: 'bi-shield-check', desc: 'Revisão', shortcut: 'rev:sec' },
+        { text: 'Crie uma API REST para', icon: 'bi-hdd-network', desc: 'API', shortcut: 'gen:code' },
+        { text: 'Converta este código para', icon: 'bi-arrow-repeat', desc: 'Conversão' },
+        { text: 'Documente esta função', icon: 'bi-file-text', desc: 'Documentação' },
+        { text: 'Crie testes unitários para', icon: 'bi-check2-square', desc: 'Testes' },
+        { text: 'Refatore o código para melhorar', icon: 'bi-tools', desc: 'Refatoração' }
+      ],
+      actions: [
+        'criar', 'gerar', 'fazer', 'desenvolver', 'implementar',
+        'corrigir', 'consertar', 'resolver', 'debugar', 'fixar',
+        'explicar', 'detalhar', 'descrever', 'documentar',
+        'otimizar', 'melhorar', 'refatorar', 'acelerar',
+        'converter', 'transformar', 'adaptar', 'traduzir',
+        'revisar', 'analisar', 'verificar', 'validar',
+        'testar', 'simular', 'mockear'
+      ],
+      technologies: [
+        'React', 'Vue', 'Angular', 'Node.js', 'Express', 'NestJS',
+        'TypeScript', 'JavaScript', 'Python', 'Java', 'Go', 'Rust',
+        'PostgreSQL', 'MongoDB', 'Redis', 'MySQL', 'GraphQL',
+        'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP',
+        'REST API', 'WebSocket', 'gRPC', 'Microservices'
+      ],
+      completions: {
+        'crie um': ['componente', 'serviço', 'API', 'função', 'classe', 'hook', 'middleware'],
+        'corrija o': ['bug', 'erro', 'problema', 'código', 'comportamento'],
+        'explique como': ['funciona', 'implementar', 'usar', 'configurar'],
+        'otimize a': ['performance', 'query', 'função', 'renderização', 'bundle'],
+        'converta para': ['TypeScript', 'JavaScript', 'Python', 'async/await', 'hooks']
+      }
+    };
+
+    let autocompleteState = {
+      visible: false,
+      selectedIndex: -1,
+      currentSuggestions: [],
+      ghostText: ''
+    };
+
+    function initAutocomplete() {
+      const textarea = elements.naturalInput;
+      const container = document.getElementById('autocompleteContainer');
+      const list = document.getElementById('autocompleteList');
+
+      if (!textarea || !container || !list) return;
+
+      // Input handler for suggestions
+      textarea.addEventListener('input', () => {
+        const text = textarea.value;
+        showSuggestions(text, container, list);
+      });
+
+      // Keyboard navigation
+      textarea.addEventListener('keydown', (e) => {
+        if (!autocompleteState.visible) {
+          // Tab to accept ghost text
+          if (e.key === 'Tab' && autocompleteState.ghostText) {
+            e.preventDefault();
+            textarea.value = autocompleteState.ghostText;
+            hideAutocomplete(container);
+            debounce(() => generatePromptSilent(), 300);
+          }
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            navigateSuggestion(1, list);
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            navigateSuggestion(-1, list);
+            break;
+          case 'Enter':
+            if (autocompleteState.selectedIndex >= 0) {
+              e.preventDefault();
+              selectSuggestion(autocompleteState.selectedIndex, textarea, container);
+            }
+            break;
+          case 'Tab':
+            if (autocompleteState.currentSuggestions.length > 0) {
+              e.preventDefault();
+              const idx = autocompleteState.selectedIndex >= 0 ? autocompleteState.selectedIndex : 0;
+              selectSuggestion(idx, textarea, container);
+            }
+            break;
+          case 'Escape':
+            hideAutocomplete(container);
+            break;
+        }
+      });
+
+      // Hide on blur (with delay for click)
+      textarea.addEventListener('blur', () => {
+        setTimeout(() => hideAutocomplete(container), 200);
+      });
+
+      // Focus to show starter suggestions
+      textarea.addEventListener('focus', () => {
+        if (!textarea.value.trim()) {
+          showStarterSuggestions(container, list);
+        }
+      });
+    }
+
+    function showSuggestions(text, container, list) {
+      const trimmed = text.trim().toLowerCase();
+
+      if (!trimmed) {
+        showStarterSuggestions(container, list);
+        return;
+      }
+
+      // Find matching suggestions
+      let suggestions = [];
+
+      // Check for word completions
+      const words = trimmed.split(' ');
+      const lastWord = words[words.length - 1];
+      const prefix = words.slice(0, -1).join(' ');
+
+      // Complete based on context
+      for (const [key, completions] of Object.entries(SUGGESTIONS.completions)) {
+        if (trimmed.includes(key)) {
+          completions.forEach(c => {
+            if (!trimmed.includes(c.toLowerCase())) {
+              suggestions.push({
+                text: text + ' ' + c,
+                display: c,
+                icon: 'bi-arrow-right',
+                desc: 'Sugestão'
+              });
+            }
+          });
+        }
+      }
+
+      // Technology suggestions
+      if (lastWord.length >= 2) {
+        SUGGESTIONS.technologies.forEach(tech => {
+          if (tech.toLowerCase().startsWith(lastWord) && tech.toLowerCase() !== lastWord) {
+            const newText = prefix ? prefix + ' ' + tech : tech;
+            suggestions.push({
+              text: newText,
+              display: tech,
+              icon: 'bi-code-square',
+              desc: 'Tecnologia'
+            });
+          }
+        });
+      }
+
+      // Starter suggestions that match
+      SUGGESTIONS.starters.forEach(s => {
+        if (s.text.toLowerCase().includes(trimmed) && s.text.toLowerCase() !== trimmed) {
+          suggestions.push({
+            text: s.text,
+            display: s.text,
+            icon: s.icon,
+            desc: s.desc,
+            shortcut: s.shortcut
+          });
+        }
+      });
+
+      // Limit and display
+      suggestions = suggestions.slice(0, 6);
+      autocompleteState.currentSuggestions = suggestions;
+
+      if (suggestions.length > 0) {
+        renderSuggestions(suggestions, list);
+        container.classList.add('active');
+        autocompleteState.visible = true;
+        autocompleteState.selectedIndex = -1;
+
+        // Set ghost text for first suggestion
+        if (suggestions[0] && suggestions[0].text.toLowerCase().startsWith(trimmed)) {
+          autocompleteState.ghostText = suggestions[0].text;
+        }
+      } else {
+        hideAutocomplete(container);
+      }
+    }
+
+    function showStarterSuggestions(container, list) {
+      const suggestions = SUGGESTIONS.starters.slice(0, 5).map(s => ({
+        text: s.text,
+        display: s.text,
+        icon: s.icon,
+        desc: s.desc,
+        shortcut: s.shortcut
+      }));
+
+      autocompleteState.currentSuggestions = suggestions;
+      renderSuggestions(suggestions, list);
+      container.classList.add('active');
+      autocompleteState.visible = true;
+      autocompleteState.selectedIndex = -1;
+    }
+
+    function renderSuggestions(suggestions, list) {
+      list.innerHTML = suggestions.map((s, idx) => `
+        <div class="autocomplete-item ${idx === autocompleteState.selectedIndex ? 'selected' : ''}" 
+             data-index="${idx}">
+          <i class="bi ${s.icon}"></i>
+          <div class="item-content">
+            <span class="item-title">${s.display}</span>
+            <span class="item-desc">${s.desc}</span>
+          </div>
+          ${s.shortcut ? `<span class="item-shortcut">${s.shortcut}</span>` : ''}
+        </div>
+      `).join('');
+
+      // Click handlers
+      list.querySelectorAll('.autocomplete-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const idx = parseInt(item.dataset.index);
+          selectSuggestion(idx, elements.naturalInput, document.getElementById('autocompleteContainer'));
+        });
+      });
+    }
+
+    function navigateSuggestion(direction, list) {
+      const max = autocompleteState.currentSuggestions.length;
+      autocompleteState.selectedIndex = (autocompleteState.selectedIndex + direction + max) % max;
+
+      list.querySelectorAll('.autocomplete-item').forEach((item, i) => {
+        item.classList.toggle('selected', i === autocompleteState.selectedIndex);
+      });
+    }
+
+    function selectSuggestion(index, textarea, container) {
+      const suggestion = autocompleteState.currentSuggestions[index];
+      if (suggestion) {
+        textarea.value = suggestion.text + ' ';
+        textarea.focus();
+        hideAutocomplete(container);
+        debounce(() => generatePromptSilent(), 300);
+      }
+    }
+
+    function hideAutocomplete(container) {
+      container.classList.remove('active');
+      autocompleteState.visible = false;
+      autocompleteState.selectedIndex = -1;
+      autocompleteState.currentSuggestions = [];
+      autocompleteState.ghostText = '';
+    }
+
+    // Initialize gamification
+    function initGamification() {
+      loadGameState();
+      updateGamificationUI();
+    }
+
+    // Update token estimation in real-time
+    function updateTokenEstimation() {
+      if (!window.promptEngine) return;
+
+      const text = elements.naturalInput ? elements.naturalInput.value : '';
+      if (!text) {
+        if (elements.naturalTokens) elements.naturalTokens.textContent = '0 tokens';
+        if (elements.naturalTokenBar) elements.naturalTokenBar.style.width = '0%';
+        return;
+      }
+
+      const estimate = window.promptEngine.estimateTokens(text);
+      if (elements.naturalTokens) {
+        elements.naturalTokens.textContent = `~${estimate.estimated_tokens} tokens`;
+      }
+    }
+
+    // Show validation results
+    function showValidation(validation) {
+      if (!elements.validationCard) return;
+
+      elements.validationCard.style.display = 'block';
+
+      const scoreCircle = elements.validationScore ? elements.validationScore.querySelector('.score-value') : null;
+      if (scoreCircle) {
+        scoreCircle.textContent = validation.score;
+
+        // Reset classes
+        scoreCircle.parentElement.classList.remove('score-good', 'score-warning', 'score-bad');
+
+        // Color based on score
+        if (validation.score >= 80) {
+          scoreCircle.parentElement.classList.add('score-good');
+        } else if (validation.score >= 50) {
+          scoreCircle.parentElement.classList.add('score-warning');
+        } else {
+          scoreCircle.parentElement.classList.add('score-bad');
+        }
+      }
+
+      // Build messages
+      if (elements.validationMessages) {
+        let messagesHtml = '';
+
+        validation.errors.forEach(err => {
+          messagesHtml += `
+          <div class="validation-msg error">
+            <i class="bi bi-x-circle-fill"></i>
+            ${err}
+          </div>
+        `;
+        });
+
+        validation.warnings.forEach(warn => {
+          messagesHtml += `
+          <div class="validation-msg warning">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            ${warn}
+          </div>
+        `;
+        });
+
+        if (validation.valid && validation.warnings.length === 0) {
+          messagesHtml = `
+          <div class="validation-msg success">
+            <i class="bi bi-check-circle-fill"></i>
+            Prompt bem estruturado!
+          </div>
+        `;
+        }
+
+        elements.validationMessages.innerHTML = messagesHtml;
+      }
+    }
+
+    // Copy to clipboard
+    function copyToClipboard(minified) {
+      if (!state.currentPayload) {
+        if (window.core && window.core.toast) {
+          window.core.toast('Gere um prompt primeiro', 'warning');
+        }
+        return;
+      }
+
+      const activeTab = document.querySelector('.output-tab.active');
+      if (!activeTab) return;
+
+      const tabName = activeTab.dataset.tab;
+      let content;
+
+      switch (tabName) {
+        case 'system':
+          content = minified
+            ? JSON.stringify(state.currentPayload.system)
+            : JSON.stringify(state.currentPayload.system, null, 2);
+          break;
+        case 'user':
+          content = minified
+            ? JSON.stringify(state.currentPayload.user)
+            : JSON.stringify(state.currentPayload.user, null, 2);
+          break;
+        case 'full':
+          content = minified
+            ? JSON.stringify(state.currentPayload)
+            : JSON.stringify(state.currentPayload, null, 2);
+          break;
+        case 'snippet':
+          content = window.promptEngine.generateSnippet(state.currentPayload, state.snippetLang);
+          break;
+        default:
+          content = '';
+      }
+
+      navigator.clipboard.writeText(content).then(() => {
+        if (window.core && window.core.toast) {
+          window.core.toast('Copiado para a área de transferência!', 'success');
+        }
+      }).catch(err => {
+        console.error('[PromptBuilder] Copy failed:', err);
+        if (window.core && window.core.toast) {
+          window.core.toast('Erro ao copiar', 'error');
+        }
+      });
+    }
+
+    // Render profiles gallery
+    function renderProfilesGallery() {
+      if (!window.promptEngine || !elements.profilesGallery) return;
+
+      const profiles = window.promptEngine.listProfiles();
+      let html = '';
+
+      const profileIcons = {
+        fullstack: 'bi-code-slash',
+        devops: 'bi-cloud-arrow-up',
+        copywriter: 'bi-pen',
+        analyst: 'bi-graph-up-arrow',
+        pm: 'bi-kanban',
+        ux: 'bi-palette'
+      };
+
+      const profileColors = {
+        fullstack: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        devops: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+        copywriter: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+        analyst: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+        pm: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+        ux: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
+      };
+
+      profiles.forEach(name => {
+        const profile = window.promptEngine.getProfile(name);
+        const icon = profileIcons[name] || 'bi-person';
+        const gradient = profileColors[name] || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+
+        html += `
+        <div class="col-md-6 col-lg-4">
+          <div class="profile-card" data-profile="${name}">
+            <div class="profile-card-icon" style="background: ${gradient}">
+              <i class="bi ${icon}"></i>
+            </div>
+            <h5 class="profile-card-title">${profile.profile.role.replace(/_/g, ' ')}</h5>
+            <div class="profile-card-capabilities">
+              ${profile.profile.capabilities.slice(0, 4).map(c => `<span class="capability-tag">${c}</span>`).join('')}
+            </div>
+            <div class="profile-card-meta">
+              <span><i class="bi bi-chat-dots"></i> ${profile.profile.tone.style}</span>
+              <span><i class="bi bi-speedometer2"></i> ${profile.profile.tone.conciseness}</span>
+            </div>
+            <button class="btn-use-profile" data-profile="${name}">
+              Usar este perfil
+            </button>
+          </div>
+        </div>
+      `;
+      });
+
+      elements.profilesGallery.innerHTML = html;
+
+      // Add click handlers
+      elements.profilesGallery.querySelectorAll('.btn-use-profile').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const profileName = this.dataset.profile;
+          const profileBtn = elements.profileGrid.querySelector(`[data-profile="${profileName}"]`);
+          if (profileBtn) {
+            profileBtn.click();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    // Initialize
+    function init() {
+      console.log('[PromptBuilder] init() called');
+
+      // Get DOM elements
+      getElements();
+
+      // Wait for PromptEngine to load
+      let attempts = 0;
+      const maxAttempts = 50;
+
+      const checkEngine = setInterval(() => {
+        attempts++;
+
+        if (window.promptEngine) {
+          clearInterval(checkEngine);
+          console.log('[PromptBuilder] PromptEngine loaded, initializing...');
+
+          initEventListeners();
+          initGamification();
+          updateSystemPrompt();
+          renderProfilesGallery();
+          generatePromptSilent();
+
+          console.log('[PromptBuilder] Initialization complete');
+        } else if (attempts >= maxAttempts) {
+          clearInterval(checkEngine);
+          console.error('[PromptBuilder] PromptEngine failed to load after', maxAttempts, 'attempts');
+        }
+      }, 100);
+    }
+
+    // ============================================
+    // PROFILE MODAL FUNCTIONS
+    // ============================================
+
+    let modalElements = {};
+    let selectedGradient = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+    let editingProfile = null;
+
+    function getModalElements() {
+      modalElements = {
+        modal: document.getElementById('profileModal'),
+        modalTitle: document.getElementById('modalTitle'),
+        closeModal: document.getElementById('closeModal'),
+        cancelProfile: document.getElementById('cancelProfile'),
+        saveProfile: document.getElementById('saveProfile'),
+        btnAddProfile: document.getElementById('btnAddProfile'),
+        gradientPicker: document.getElementById('gradientPicker'),
+        // Form fields
+        profileName: document.getElementById('profileName'),
+        profileDisplayName: document.getElementById('profileDisplayName'),
+        profileRole: document.getElementById('profileRole'),
+        profileIcon: document.getElementById('profileIcon'),
+        profileCapabilities: document.getElementById('profileCapabilities'),
+        profileStyle: document.getElementById('profileStyle'),
+        profileConciseness: document.getElementById('profileConciseness'),
+        profileHumor: document.getElementById('profileHumor'),
+        profileLanguage: document.getElementById('profileLanguage'),
+        profileMaxLength: document.getElementById('profileMaxLength'),
+        profileForbidden: document.getElementById('profileForbidden')
+      };
+    }
+
+    function initModalListeners() {
+      if (!modalElements.modal) {
+        getModalElements();
+      }
+
+      // Open modal
+      if (modalElements.btnAddProfile) {
+        modalElements.btnAddProfile.addEventListener('click', () => openProfileModal());
+      }
+
+      // Close modal
+      if (modalElements.closeModal) {
+        modalElements.closeModal.addEventListener('click', () => closeProfileModal());
+      }
+      if (modalElements.cancelProfile) {
+        modalElements.cancelProfile.addEventListener('click', () => closeProfileModal());
+      }
+
+      // Close on overlay click
+      if (modalElements.modal) {
+        modalElements.modal.addEventListener('click', (e) => {
+          if (e.target === modalElements.modal) {
+            closeProfileModal();
+          }
+        });
+      }
+
+      // Gradient picker
+      if (modalElements.gradientPicker) {
+        modalElements.gradientPicker.querySelectorAll('.gradient-option').forEach(btn => {
+          btn.addEventListener('click', function () {
+            modalElements.gradientPicker.querySelectorAll('.gradient-option').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            selectedGradient = this.dataset.gradient;
+          });
+        });
+      }
+
+      // Save profile
+      if (modalElements.saveProfile) {
+        modalElements.saveProfile.addEventListener('click', saveProfileHandler);
+      }
+
+      // Auto-generate role from display name
+      if (modalElements.profileDisplayName) {
+        modalElements.profileDisplayName.addEventListener('input', function () {
+          if (!editingProfile && modalElements.profileRole) {
+            modalElements.profileRole.value = this.value
+              .replace(/\s+/g, '_')
+              .replace(/[^a-zA-Z0-9_]/g, '');
+          }
+        });
+      }
+
+      // Auto-generate name from display name
+      if (modalElements.profileDisplayName) {
+        modalElements.profileDisplayName.addEventListener('input', function () {
+          if (!editingProfile && modalElements.profileName) {
+            modalElements.profileName.value = this.value
+              .toLowerCase()
+              .replace(/\s+/g, '-')
+              .replace(/[^a-z0-9_-]/g, '');
+          }
+        });
+      }
+    }
+
+    function openProfileModal(profile = null) {
+      getModalElements();
+      editingProfile = profile;
+
+      if (profile) {
+        // Edit mode
+        modalElements.modalTitle.textContent = 'Editar Perfil';
+        modalElements.profileName.value = profile.name;
+        modalElements.profileName.disabled = true;
+        modalElements.profileDisplayName.value = profile.displayName;
+        modalElements.profileRole.value = profile.profile.role;
+        modalElements.profileIcon.value = profile.icon;
+        modalElements.profileCapabilities.value = profile.profile.capabilities.join(', ');
+        modalElements.profileStyle.value = profile.profile.tone.style;
+        modalElements.profileConciseness.value = profile.profile.tone.conciseness;
+        modalElements.profileHumor.value = profile.profile.tone.humor ? 'true' : 'false';
+        modalElements.profileLanguage.value = profile.profile.constraints.language;
+        modalElements.profileMaxLength.value = profile.profile.constraints.max_length;
+        modalElements.profileForbidden.value = profile.profile.constraints.forbidden.join(', ');
+        selectedGradient = profile.gradient;
+
+        // Set gradient
+        modalElements.gradientPicker.querySelectorAll('.gradient-option').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.gradient === selectedGradient);
+        });
+      } else {
+        // Create mode
+        modalElements.modalTitle.textContent = 'Criar Novo Perfil';
+        modalElements.profileName.disabled = false;
+        document.getElementById('profileForm').reset();
+        selectedGradient = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        modalElements.gradientPicker.querySelector('.gradient-option').classList.add('active');
+      }
+
+      modalElements.modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      if (modalElements.modal) {
+        modalElements.modal.classList.remove('active');
+        document.body.style.overflow = '';
+        editingProfile = null;
+      }
+    }
+
+    async function saveProfileHandler() {
+      getModalElements();
+
+      const name = modalElements.profileName.value.trim();
+      const displayName = modalElements.profileDisplayName.value.trim();
+      const role = modalElements.profileRole.value.trim();
+
+      if (!name || !displayName || !role) {
+        window.core?.toast('Preencha todos os campos obrigatórios', 'warning');
+        return;
+      }
+
+      const profileData = {
+        name,
+        displayName,
+        icon: modalElements.profileIcon.value,
+        gradient: selectedGradient,
+        profile: {
+          role: role,
+          capabilities: modalElements.profileCapabilities.value
+            .split(',')
+            .map(c => c.trim())
+            .filter(c => c),
+          tone: {
+            style: modalElements.profileStyle.value,
+            conciseness: modalElements.profileConciseness.value,
+            humor: modalElements.profileHumor.value === 'true'
+          },
+          constraints: {
+            language: modalElements.profileLanguage.value,
+            max_length: modalElements.profileMaxLength.value,
+            forbidden: modalElements.profileForbidden.value
+              .split(',')
+              .map(f => f.trim())
+              .filter(f => f)
+          }
+        }
+      };
+
+      try {
+        let result;
+
+        if (editingProfile) {
+          result = await window.apiService.updateProfile(editingProfile.name, profileData);
+        } else {
+          result = await window.apiService.createProfile(profileData);
+        }
+
+        if (result.success) {
+          window.core?.toast(result.message || 'Perfil salvo com sucesso!', 'success');
+          closeProfileModal();
+
+          // Reload profiles
+          await loadProfilesFromAPI();
+          renderProfilesGallery();
+
+          // Add to promptEngine
+          if (window.promptEngine) {
+            window.promptEngine.setProfile(name, {
+              profile: profileData.profile
+            });
+          }
+        } else {
+          window.core?.toast(result.error || 'Erro ao salvar perfil', 'error');
+        }
+      } catch (error) {
+        console.error('[PromptBuilder] Error saving profile:', error);
+        window.core?.toast('Erro ao salvar perfil: ' + error.message, 'error');
+      }
+    }
+
+    async function loadProfilesFromAPI() {
+      try {
+        const result = await window.apiService.getProfiles();
+        if (result.success && result.data.length > 0) {
+          console.log('[PromptBuilder] Loaded', result.data.length, 'profiles from API');
+          // Add custom profiles to promptEngine
+          result.data.forEach(p => {
+            if (!p.isSystem && window.promptEngine) {
+              window.promptEngine.setProfile(p.name, {
+                profile: p.profile
+              });
+            }
+          });
+        }
+      } catch (error) {
+        console.log('[PromptBuilder] Could not load profiles from API:', error.message);
+      }
+    }
+
+    // Start initialization
+    init();
+
+    // Initialize modal after a short delay
+    setTimeout(() => {
+      getModalElements();
+      initModalListeners();
+      loadProfilesFromAPI();
+    }, 500);
+
+  })();
+</script>

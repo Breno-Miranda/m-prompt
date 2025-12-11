@@ -1,0 +1,760 @@
+<!-- Prompt Builder Page - JSON Prompt Engineering -->
+<section class="prompt-builder-page">
+    <!-- Hero Section -->
+    <div class="prompt-hero">
+        <div class="container">
+            <div class="hero-content text-center">
+                <span class="badge-glow mb-3">
+                    <i class="bi bi-braces-asterisk"></i> JSON Prompt Engineering
+                </span>
+                <h1 class="display-4 fw-bold gradient-text mb-3">
+                    Prompt Builder
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Transforme linguagem natural em prompts JSON otimizados.<br>
+                    <strong>Economize até 50% em tokens</strong> com estruturas semânticas densas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Builder Section -->
+    <div class="container py-5">
+        <div class="row g-4">
+            <!-- Left Panel - Input -->
+            <div class="col-lg-6">
+                <div class="builder-card">
+                    <div class="card-header-custom">
+                        <div class="header-icon">
+                            <i class="bi bi-pencil-square"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Entrada</h5>
+                            <small class="text-muted">Configure seu prompt</small>
+                        </div>
+                    </div>
+
+                    <div class="card-body-custom">
+                        <!-- Profile Selector -->
+                        <div class="form-group mb-4">
+                            <label class="form-label-custom">
+                                <i class="bi bi-person-badge"></i> Perfil (Persona)
+                            </label>
+                            <div class="profile-grid" id="profileGrid">
+                                <button type="button" class="profile-btn active" data-profile="fullstack">
+                                    <i class="bi bi-code-slash"></i>
+                                    <span>Full-Stack</span>
+                                </button>
+                                <button type="button" class="profile-btn" data-profile="devops">
+                                    <i class="bi bi-cloud-arrow-up"></i>
+                                    <span>DevOps</span>
+                                </button>
+                                <button type="button" class="profile-btn" data-profile="copywriter">
+                                    <i class="bi bi-pen"></i>
+                                    <span>Copywriter</span>
+                                </button>
+                                <button type="button" class="profile-btn" data-profile="analyst">
+                                    <i class="bi bi-graph-up-arrow"></i>
+                                    <span>Analyst</span>
+                                </button>
+                                <button type="button" class="profile-btn" data-profile="pm">
+                                    <i class="bi bi-kanban"></i>
+                                    <span>PM</span>
+                                </button>
+                                <button type="button" class="profile-btn" data-profile="ux">
+                                    <i class="bi bi-palette"></i>
+                                    <span>UX Designer</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Task Type Selector -->
+                        <div class="form-group mb-4">
+                            <label class="form-label-custom">
+                                <i class="bi bi-list-task"></i> Tipo de Tarefa
+                            </label>
+                            <div class="task-pills" id="taskPills">
+                                <button type="button" class="task-pill active" data-task="generate">
+                                    <i class="bi bi-plus-circle"></i> Gerar
+                                </button>
+                                <button type="button" class="task-pill" data-task="debug">
+                                    <i class="bi bi-bug"></i> Debug
+                                </button>
+                                <button type="button" class="task-pill" data-task="review">
+                                    <i class="bi bi-eye"></i> Review
+                                </button>
+                                <button type="button" class="task-pill" data-task="explain">
+                                    <i class="bi bi-lightbulb"></i> Explicar
+                                </button>
+                                <button type="button" class="task-pill" data-task="optimize">
+                                    <i class="bi bi-speedometer2"></i> Otimizar
+                                </button>
+                                <button type="button" class="task-pill" data-task="content">
+                                    <i class="bi bi-file-text"></i> Conteúdo
+                                </button>
+                                <button type="button" class="task-pill" data-task="analyze">
+                                    <i class="bi bi-bar-chart"></i> Analisar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Natural Language Input -->
+                        <div class="form-group mb-4">
+                            <label class="form-label-custom">
+                                <i class="bi bi-chat-text"></i> Prompt em Linguagem Natural
+                            </label>
+                            <textarea id="naturalInput" class="form-control-custom" rows="4"
+                                placeholder="Ex: Quero debugar este código YAML que está dando timeout para reduzir o tempo de build..."></textarea>
+                            <div class="input-hint">
+                                <i class="bi bi-info-circle"></i>
+                                Escreva como se estivesse conversando. O engine detectará automaticamente a intenção.
+                            </div>
+                        </div>
+
+                        <!-- Context Fields -->
+                        <div class="form-group mb-4">
+                            <label class="form-label-custom">
+                                <i class="bi bi-code-square"></i> Código/Dados de Entrada (opcional)
+                            </label>
+                            <textarea id="codeInput" class="form-control-custom code-input" rows="6"
+                                placeholder="Cole seu código aqui..."></textarea>
+                        </div>
+
+                        <!-- Target & Goal -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label-custom">
+                                    <i class="bi bi-bullseye"></i> Alvo
+                                </label>
+                                <input type="text" id="targetInput" class="form-control-custom"
+                                    placeholder="Ex: pipeline.yaml">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">
+                                    <i class="bi bi-trophy"></i> Objetivo
+                                </label>
+                                <input type="text" id="goalInput" class="form-control-custom"
+                                    placeholder="Ex: reduzir tempo de build">
+                            </div>
+                        </div>
+
+                        <!-- Environment -->
+                        <div class="form-group mb-4">
+                            <label class="form-label-custom">
+                                <i class="bi bi-gear"></i> Ambiente
+                            </label>
+                            <div class="env-buttons">
+                                <button type="button" class="env-btn" data-env="development">
+                                    <i class="bi bi-code"></i> Dev
+                                </button>
+                                <button type="button" class="env-btn active" data-env="staging">
+                                    <i class="bi bi-box"></i> Staging
+                                </button>
+                                <button type="button" class="env-btn" data-env="production">
+                                    <i class="bi bi-rocket"></i> Production
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button type="button" class="btn-primary-custom" id="generateBtn">
+                                <i class="bi bi-magic"></i> Gerar JSON
+                            </button>
+                            <button type="button" class="btn-secondary-custom" id="autoDetectBtn">
+                                <i class="bi bi-robot"></i> Auto-Detect
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Output -->
+            <div class="col-lg-6">
+                <!-- Token Comparison Card -->
+                <div class="builder-card token-card mb-4">
+                    <div class="card-header-custom">
+                        <div class="header-icon success">
+                            <i class="bi bi-graph-down-arrow"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Economia de Tokens</h5>
+                            <small class="text-muted">Comparativo em tempo real</small>
+                        </div>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="token-comparison" id="tokenComparison">
+                            <div class="token-item">
+                                <div class="token-label">
+                                    <i class="bi bi-chat-left-text"></i> Texto Natural
+                                </div>
+                                <div class="token-bar">
+                                    <div class="token-fill natural" id="naturalTokenBar" style="width: 0%"></div>
+                                </div>
+                                <div class="token-value" id="naturalTokens">0 tokens</div>
+                            </div>
+                            <div class="token-item">
+                                <div class="token-label">
+                                    <i class="bi bi-braces"></i> JSON Minificado
+                                </div>
+                                <div class="token-bar">
+                                    <div class="token-fill json" id="jsonTokenBar" style="width: 0%"></div>
+                                </div>
+                                <div class="token-value" id="jsonTokens">0 tokens</div>
+                            </div>
+                            <div class="savings-display" id="savingsDisplay">
+                                <span class="savings-label">Economia:</span>
+                                <span class="savings-value" id="savingsValue">--%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output Tabs -->
+                <div class="builder-card output-card">
+                    <div class="card-header-custom">
+                        <div class="output-tabs">
+                            <button type="button" class="output-tab active" data-tab="system">
+                                <i class="bi bi-cpu"></i> System Prompt
+                            </button>
+                            <button type="button" class="output-tab" data-tab="user">
+                                <i class="bi bi-person"></i> User Prompt
+                            </button>
+                            <button type="button" class="output-tab" data-tab="full">
+                                <i class="bi bi-file-earmark-code"></i> Payload Completo
+                            </button>
+                            <button type="button" class="output-tab" data-tab="snippet">
+                                <i class="bi bi-terminal"></i> Snippet
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="output-content">
+                            <!-- System Output -->
+                            <div class="tab-content active" id="tabSystem">
+                                <div class="code-output" id="systemOutput">
+                                    <pre><code class="language-json">{
+  "profile": {
+    "role": "Senior_FullStack_Developer",
+    "capabilities": ["React", "Node.js", "TypeScript"],
+    "tone": { "style": "technical", "conciseness": "medium" }
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            <!-- User Output -->
+                            <div class="tab-content" id="tabUser">
+                                <div class="code-output" id="userOutput">
+                                    <pre><code class="language-json">// Clique em "Gerar JSON" para ver o resultado</code></pre>
+                                </div>
+                            </div>
+                            <!-- Full Payload -->
+                            <div class="tab-content" id="tabFull">
+                                <div class="code-output" id="fullOutput">
+                                    <pre><code class="language-json">// Payload completo aparecerá aqui</code></pre>
+                                </div>
+                            </div>
+                            <!-- Snippet -->
+                            <div class="tab-content" id="tabSnippet">
+                                <div class="snippet-language mb-3">
+                                    <button type="button" class="snippet-btn active" data-lang="javascript">
+                                        <i class="bi bi-filetype-js"></i> JavaScript
+                                    </button>
+                                    <button type="button" class="snippet-btn" data-lang="python">
+                                        <i class="bi bi-filetype-py"></i> Python
+                                    </button>
+                                    <button type="button" class="snippet-btn" data-lang="curl">
+                                        <i class="bi bi-terminal"></i> cURL
+                                    </button>
+                                </div>
+                                <div class="code-output" id="snippetOutput">
+                                    <pre><code class="language-javascript">// Selecione uma linguagem e gere o prompt</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Copy Button -->
+                        <div class="copy-actions">
+                            <button type="button" class="btn-copy" id="copyBtn">
+                                <i class="bi bi-clipboard"></i> Copiar
+                            </button>
+                            <button type="button" class="btn-copy minify" id="copyMinifiedBtn">
+                                <i class="bi bi-file-zip"></i> Copiar Minificado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Card -->
+                <div class="builder-card validation-card mt-4" id="validationCard" style="display: none;">
+                    <div class="card-header-custom">
+                        <div class="header-icon warning">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">Validação</h5>
+                            <small class="text-muted">Qualidade do prompt</small>
+                        </div>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="validation-score" id="validationScore">
+                            <div class="score-circle">
+                                <span class="score-value">--</span>
+                            </div>
+                            <div class="score-label">Score</div>
+                        </div>
+                        <div class="validation-messages" id="validationMessages">
+                            <!-- Messages will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profiles Gallery Section -->
+        <section class="profiles-section mt-5">
+            <div class="section-header text-center mb-4">
+                <h2 class="gradient-text">Perfis Disponíveis</h2>
+                <p class="text-muted">Escolha o perfil ideal para sua necessidade</p>
+            </div>
+            <div class="row g-4" id="profilesGallery">
+                <!-- Profiles will be injected here -->
+            </div>
+        </section>
+    </div>
+</section>
+
+<script>
+    (function () {
+        // State
+        let state = {
+            profile: 'fullstack',
+            taskType: 'generate',
+            environment: 'staging',
+            snippetLang: 'javascript',
+            currentPayload: null
+        };
+
+        // Initialize PromptEngine if not already loaded
+        if (typeof window.promptEngine === 'undefined') {
+            console.warn('PromptEngine not loaded, loading now...');
+            const script = document.createElement('script');
+            script.src = '/src/services/prompt-engine.js';
+            document.head.appendChild(script);
+        }
+
+        // DOM Elements
+        const elements = {
+            profileGrid: document.getElementById('profileGrid'),
+            taskPills: document.getElementById('taskPills'),
+            naturalInput: document.getElementById('naturalInput'),
+            codeInput: document.getElementById('codeInput'),
+            targetInput: document.getElementById('targetInput'),
+            goalInput: document.getElementById('goalInput'),
+            generateBtn: document.getElementById('generateBtn'),
+            autoDetectBtn: document.getElementById('autoDetectBtn'),
+            copyBtn: document.getElementById('copyBtn'),
+            copyMinifiedBtn: document.getElementById('copyMinifiedBtn'),
+            systemOutput: document.getElementById('systemOutput'),
+            userOutput: document.getElementById('userOutput'),
+            fullOutput: document.getElementById('fullOutput'),
+            snippetOutput: document.getElementById('snippetOutput'),
+            naturalTokens: document.getElementById('naturalTokens'),
+            jsonTokens: document.getElementById('jsonTokens'),
+            naturalTokenBar: document.getElementById('naturalTokenBar'),
+            jsonTokenBar: document.getElementById('jsonTokenBar'),
+            savingsValue: document.getElementById('savingsValue'),
+            validationCard: document.getElementById('validationCard'),
+            validationScore: document.getElementById('validationScore'),
+            validationMessages: document.getElementById('validationMessages'),
+            profilesGallery: document.getElementById('profilesGallery')
+        };
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Profile selection
+            elements.profileGrid.querySelectorAll('.profile-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    elements.profileGrid.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.profile = btn.dataset.profile;
+                    updateSystemPrompt();
+                });
+            });
+
+            // Task selection
+            elements.taskPills.querySelectorAll('.task-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    elements.taskPills.querySelectorAll('.task-pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    state.taskType = pill.dataset.task;
+                });
+            });
+
+            // Environment selection
+            document.querySelectorAll('.env-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.environment = btn.dataset.env;
+                });
+            });
+
+            // Output tabs
+            document.querySelectorAll('.output-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.output-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById('tab' + capitalize(tab.dataset.tab)).classList.add('active');
+                });
+            });
+
+            // Snippet language selection
+            document.querySelectorAll('.snippet-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.snippet-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.snippetLang = btn.dataset.lang;
+                    updateSnippet();
+                });
+            });
+
+            // Generate button
+            elements.generateBtn.addEventListener('click', generatePrompt);
+
+            // Auto-detect button
+            elements.autoDetectBtn.addEventListener('click', autoDetect);
+
+            // Copy buttons
+            elements.copyBtn.addEventListener('click', () => copyToClipboard(false));
+            elements.copyMinifiedBtn.addEventListener('click', () => copyToClipboard(true));
+
+            // Real-time token estimation
+            elements.naturalInput.addEventListener('input', updateTokenEstimation);
+        }
+
+        // Capitalize first letter
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Update system prompt display
+        function updateSystemPrompt() {
+            if (!window.promptEngine) return;
+
+            const profile = window.promptEngine.getProfile(state.profile);
+            elements.systemOutput.querySelector('code').textContent = JSON.stringify(profile, null, 2);
+        }
+
+        // Generate prompt
+        function generatePrompt() {
+            if (!window.promptEngine) {
+                window.core?.toast('PromptEngine não carregado', 'error');
+                return;
+            }
+
+            const naturalText = elements.naturalInput.value;
+            const codeInput = elements.codeInput.value;
+            const target = elements.targetInput.value;
+            const goal = elements.goalInput.value;
+
+            // Create payload
+            const payload = window.promptEngine.createPayload({
+                profile: state.profile,
+                taskType: state.taskType,
+                target: target,
+                goal: goal,
+                context: {
+                    input: codeInput,
+                    environment: state.environment
+                }
+            });
+
+            state.currentPayload = payload;
+
+            // Update outputs
+            elements.systemOutput.querySelector('code').textContent = JSON.stringify(payload.system, null, 2);
+            elements.userOutput.querySelector('code').textContent = JSON.stringify(payload.user, null, 2);
+            elements.fullOutput.querySelector('code').textContent = JSON.stringify(payload, null, 2);
+
+            // Update snippet
+            updateSnippet();
+
+            // Update token comparison
+            if (naturalText) {
+                const comparison = window.promptEngine.compareTokenSavings(naturalText, payload);
+                updateTokenDisplay(comparison);
+            }
+
+            // Validate
+            const validation = window.promptEngine.validate(payload.user);
+            showValidation(validation);
+
+            // Show success toast
+            window.core?.toast('Prompt JSON gerado com sucesso!', 'success');
+        }
+
+        // Auto-detect from natural language
+        function autoDetect() {
+            if (!window.promptEngine) return;
+
+            const naturalText = elements.naturalInput.value;
+            if (!naturalText.trim()) {
+                window.core?.toast('Digite um prompt em linguagem natural', 'warning');
+                return;
+            }
+
+            const detected = window.promptEngine.textToJson(naturalText, {
+                profile: state.profile,
+                autoDetect: true
+            });
+
+            // Update form fields from detected values
+            if (detected.task) {
+                // Find and activate detected task
+                const taskBtn = elements.taskPills.querySelector(`[data-task="${detected.task.action}"]`);
+                if (taskBtn) {
+                    elements.taskPills.querySelectorAll('.task-pill').forEach(p => p.classList.remove('active'));
+                    taskBtn.classList.add('active');
+                    state.taskType = detected.task.action;
+                }
+
+                if (detected.task.target) elements.targetInput.value = detected.task.target;
+                if (detected.task.goal) elements.goalInput.value = detected.task.goal;
+            }
+
+            if (detected.context?.environment) {
+                const envBtn = document.querySelector(`[data-env="${detected.context.environment}"]`);
+                if (envBtn) {
+                    document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+                    envBtn.classList.add('active');
+                    state.environment = detected.context.environment;
+                }
+            }
+
+            window.core?.toast('Campos preenchidos automaticamente!', 'info');
+
+            // Auto generate after detection
+            generatePrompt();
+        }
+
+        // Update snippet output
+        function updateSnippet() {
+            if (!state.currentPayload || !window.promptEngine) return;
+
+            const snippet = window.promptEngine.generateSnippet(state.currentPayload, state.snippetLang);
+            elements.snippetOutput.querySelector('code').textContent = snippet;
+            elements.snippetOutput.querySelector('code').className = `language-${state.snippetLang}`;
+        }
+
+        // Update token display
+        function updateTokenDisplay(comparison) {
+            const naturalTokens = comparison.natural_text.estimated_tokens;
+            const jsonTokens = comparison.json_minified.estimated_tokens;
+            const maxTokens = Math.max(naturalTokens, jsonTokens);
+
+            elements.naturalTokens.textContent = `${naturalTokens} tokens`;
+            elements.jsonTokens.textContent = `${jsonTokens} tokens`;
+
+            elements.naturalTokenBar.style.width = `${(naturalTokens / maxTokens) * 100}%`;
+            elements.jsonTokenBar.style.width = `${(jsonTokens / maxTokens) * 100}%`;
+
+            elements.savingsValue.textContent = comparison.savings.percentage;
+
+            // Add animation class
+            elements.savingsValue.classList.add('savings-animate');
+            setTimeout(() => elements.savingsValue.classList.remove('savings-animate'), 500);
+        }
+
+        // Update token estimation in real-time
+        function updateTokenEstimation() {
+            if (!window.promptEngine) return;
+
+            const text = elements.naturalInput.value;
+            if (!text) {
+                elements.naturalTokens.textContent = '0 tokens';
+                elements.naturalTokenBar.style.width = '0%';
+                return;
+            }
+
+            const estimate = window.promptEngine.estimateTokens(text);
+            elements.naturalTokens.textContent = `~${estimate.estimated_tokens} tokens`;
+        }
+
+        // Show validation results
+        function showValidation(validation) {
+            elements.validationCard.style.display = 'block';
+
+            // Update score circle
+            const scoreCircle = elements.validationScore.querySelector('.score-value');
+            scoreCircle.textContent = validation.score;
+
+            // Color based on score
+            if (validation.score >= 80) {
+                scoreCircle.parentElement.classList.add('score-good');
+            } else if (validation.score >= 50) {
+                scoreCircle.parentElement.classList.add('score-warning');
+            } else {
+                scoreCircle.parentElement.classList.add('score-bad');
+            }
+
+            // Build messages
+            let messagesHtml = '';
+
+            validation.errors.forEach(err => {
+                messagesHtml += `
+        <div class="validation-msg error">
+          <i class="bi bi-x-circle-fill"></i>
+          ${err}
+        </div>
+      `;
+            });
+
+            validation.warnings.forEach(warn => {
+                messagesHtml += `
+        <div class="validation-msg warning">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          ${warn}
+        </div>
+      `;
+            });
+
+            if (validation.valid && validation.warnings.length === 0) {
+                messagesHtml = `
+        <div class="validation-msg success">
+          <i class="bi bi-check-circle-fill"></i>
+          Prompt bem estruturado!
+        </div>
+      `;
+            }
+
+            elements.validationMessages.innerHTML = messagesHtml;
+        }
+
+        // Copy to clipboard
+        function copyToClipboard(minified = false) {
+            if (!state.currentPayload) {
+                window.core?.toast('Gere um prompt primeiro', 'warning');
+                return;
+            }
+
+            const activeTab = document.querySelector('.output-tab.active').dataset.tab;
+            let content;
+
+            switch (activeTab) {
+                case 'system':
+                    content = minified
+                        ? JSON.stringify(state.currentPayload.system)
+                        : JSON.stringify(state.currentPayload.system, null, 2);
+                    break;
+                case 'user':
+                    content = minified
+                        ? JSON.stringify(state.currentPayload.user)
+                        : JSON.stringify(state.currentPayload.user, null, 2);
+                    break;
+                case 'full':
+                    content = minified
+                        ? JSON.stringify(state.currentPayload)
+                        : JSON.stringify(state.currentPayload, null, 2);
+                    break;
+                case 'snippet':
+                    content = window.promptEngine.generateSnippet(state.currentPayload, state.snippetLang);
+                    break;
+            }
+
+            navigator.clipboard.writeText(content).then(() => {
+                window.core?.toast('Copiado para a área de transferência!', 'success');
+            }).catch(err => {
+                window.core?.toast('Erro ao copiar', 'error');
+            });
+        }
+
+        // Render profiles gallery
+        function renderProfilesGallery() {
+            if (!window.promptEngine) return;
+
+            const profiles = window.promptEngine.listProfiles();
+            let html = '';
+
+            const profileIcons = {
+                fullstack: 'bi-code-slash',
+                devops: 'bi-cloud-arrow-up',
+                copywriter: 'bi-pen',
+                analyst: 'bi-graph-up-arrow',
+                pm: 'bi-kanban',
+                ux: 'bi-palette'
+            };
+
+            const profileColors = {
+                fullstack: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                devops: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                copywriter: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                analyst: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+                pm: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+                ux: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
+            };
+
+            profiles.forEach(name => {
+                const profile = window.promptEngine.getProfile(name);
+                const icon = profileIcons[name] || 'bi-person';
+                const gradient = profileColors[name] || 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+
+                html += `
+        <div class="col-md-6 col-lg-4">
+          <div class="profile-card" data-profile="${name}">
+            <div class="profile-card-icon" style="background: ${gradient}">
+              <i class="bi ${icon}"></i>
+            </div>
+            <h5 class="profile-card-title">${profile.profile.role.replace(/_/g, ' ')}</h5>
+            <div class="profile-card-capabilities">
+              ${profile.profile.capabilities.slice(0, 4).map(c => `<span class="capability-tag">${c}</span>`).join('')}
+            </div>
+            <div class="profile-card-meta">
+              <span><i class="bi bi-chat-dots"></i> ${profile.profile.tone.style}</span>
+              <span><i class="bi bi-speedometer2"></i> ${profile.profile.tone.conciseness}</span>
+            </div>
+            <button class="btn-use-profile" data-profile="${name}">
+              Usar este perfil
+            </button>
+          </div>
+        </div>
+      `;
+            });
+
+            elements.profilesGallery.innerHTML = html;
+
+            // Add click handlers
+            elements.profilesGallery.querySelectorAll('.btn-use-profile').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const profileName = btn.dataset.profile;
+                    const profileBtn = elements.profileGrid.querySelector(`[data-profile="${profileName}"]`);
+                    if (profileBtn) {
+                        profileBtn.click();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Initialize
+        function init() {
+            // Wait for PromptEngine to load
+            const checkEngine = setInterval(() => {
+                if (window.promptEngine) {
+                    clearInterval(checkEngine);
+                    initEventListeners();
+                    updateSystemPrompt();
+                    renderProfilesGallery();
+                }
+            }, 100);
+        }
+
+        // Run init when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>

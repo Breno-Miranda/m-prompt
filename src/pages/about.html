@@ -1,0 +1,401 @@
+<!-- About Page - Como Funciona o Prompt Builder -->
+<section class="about-page">
+  <!-- Hero Section -->
+  <div class="about-hero">
+    <div class="container">
+      <div class="hero-content text-center">
+        <span class="badge-glow mb-3">
+          <i class="bi bi-info-circle"></i> Como Funciona
+        </span>
+        <h1 class="display-4 fw-bold gradient-text mb-3">
+          Prompt Builder
+        </h1>
+        <p class="lead text-muted mb-4">
+          Transforme suas ideias em prompts otimizados para IA.<br>
+          <strong>Economize tokens e obtenha melhores resultados.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container py-5">
+
+    <!-- Ad Banner Top -->
+    <div class="ad-container ad-horizontal mb-5">
+      <div class="ad-placeholder">
+        <i class="bi bi-megaphone"></i>
+        <span>Espaço para Anúncio (Google Ads)</span>
+        <!-- Substitua pelo código do Google AdSense -->
+        <!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXX" data-ad-slot="XXXXXXX"></ins> -->
+      </div>
+    </div>
+
+    <!-- What is Section -->
+    <div class="about-section">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="section-badge">O que é?</div>
+          <h2 class="gradient-text mb-4">Engenharia de Prompts com JSON</h2>
+          <p class="text-light mb-4">
+            O <strong>Prompt Builder</strong> é uma ferramenta revolucionária que transforma a forma como você
+            se comunica com modelos de linguagem como GPT-4, Claude e Gemini.
+          </p>
+          <p class="text-muted">
+            Em vez de enviar textos longos e vagos, você estrutura suas solicitações em formato JSON
+            otimizado, economizando até <span class="text-success fw-bold">50% em tokens</span> e obtendo
+            respostas mais precisas e consistentes.
+          </p>
+          <div class="feature-pills mt-4">
+            <span class="feature-pill"><i class="bi bi-lightning-charge"></i> Mais Rápido</span>
+            <span class="feature-pill"><i class="bi bi-coin"></i> Mais Econômico</span>
+            <span class="feature-pill"><i class="bi bi-bullseye"></i> Mais Preciso</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="code-preview">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="file-name">prompt.json</span>
+            </div>
+            <pre><code class="language-json">{
+  "system": {
+    "profile": {
+      "role": "Senior_Developer",
+      "capabilities": ["React", "Node.js"],
+      "tone": { "style": "technical" }
+    }
+  },
+  "user": {
+    "task": { "action": "generate_code" },
+    "user_request": "Crie um formulário de login"
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it Works - Steps -->
+    <div class="about-section">
+      <div class="text-center mb-5">
+        <div class="section-badge mx-auto">Passo a Passo</div>
+        <h2 class="gradient-text">Como Usar o Prompt Builder</h2>
+      </div>
+
+      <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon">
+            <i class="bi bi-person-badge"></i>
+          </div>
+          <h4>Escolha um Perfil</h4>
+          <p>Selecione o tipo de assistente que você precisa: Full-Stack Developer, DevOps, Copywriter, Analyst, PM ou
+            UX Designer.</p>
+          <div class="step-tip">
+            <i class="bi bi-lightbulb"></i>
+            <span>Você também pode criar perfis personalizados clicando no botão +</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon">
+            <i class="bi bi-list-task"></i>
+          </div>
+          <h4>Selecione a Tarefa</h4>
+          <p>Escolha o tipo de tarefa: Gerar Código, Debug, Explicar, Revisar, Otimizar ou criar Conteúdo.</p>
+          <div class="step-tip">
+            <i class="bi bi-lightbulb"></i>
+            <span>Cada tarefa gera um template otimizado automaticamente</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon">
+            <i class="bi bi-chat-text"></i>
+          </div>
+          <h4>Descreva sua Solicitação</h4>
+          <p>Digite em linguagem natural o que você precisa. O sistema irá estruturar sua solicitação automaticamente.
+          </p>
+          <div class="step-tip">
+            <i class="bi bi-lightbulb"></i>
+            <span>Use o botão "Auto-Detect" para detectar intenções automaticamente</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-icon">
+            <i class="bi bi-braces"></i>
+          </div>
+          <h4>Gere o JSON</h4>
+          <p>Clique em "Gerar JSON" para criar o prompt estruturado. Veja o resultado em tempo real nas abas System,
+            User e Full.</p>
+          <div class="step-tip">
+            <i class="bi bi-lightbulb"></i>
+            <span>A aba "Compact" mostra uma versão com 40% menos tokens!</span>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+          <div class="step-number">5</div>
+          <div class="step-icon">
+            <i class="bi bi-clipboard-check"></i>
+          </div>
+          <h4>Copie e Use</h4>
+          <p>Copie o JSON gerado ou use o código de integração pronto para JavaScript, Python ou cURL.</p>
+          <div class="step-tip">
+            <i class="bi bi-lightbulb"></i>
+            <span>O código já vem formatado para usar com a API da OpenAI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Banner Middle -->
+    <div class="ad-container ad-horizontal my-5">
+      <div class="ad-placeholder">
+        <i class="bi bi-megaphone"></i>
+        <span>Espaço para Anúncio (Google Ads)</span>
+      </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="about-section">
+      <div class="text-center mb-5">
+        <div class="section-badge mx-auto">Benefícios</div>
+        <h2 class="gradient-text">Por que usar o Prompt Builder?</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+              <i class="bi bi-coin"></i>
+            </div>
+            <h5>Economia de Tokens</h5>
+            <p>JSONs estruturados são mais densos semanticamente, economizando até 50% em custos de API.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+              <i class="bi bi-bullseye"></i>
+            </div>
+            <h5>Respostas Precisas</h5>
+            <p>Estrutura clara = menos ambiguidade = respostas mais assertivas e úteis.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+              <i class="bi bi-arrow-repeat"></i>
+            </div>
+            <h5>Consistência</h5>
+            <p>Perfis salvos garantem que você obtenha o mesmo estilo de resposta toda vez.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon" style="background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);">
+              <i class="bi bi-sliders"></i>
+            </div>
+            <h5>Personalização Total</h5>
+            <p>Crie perfis customizados para suas necessidades específicas.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);">
+              <i class="bi bi-rocket-takeoff"></i>
+            </div>
+            <h5>Produtividade</h5>
+            <p>Templates prontos aceleram seu workflow. Menos tempo escrevendo, mais tempo codando.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h5>Validação</h5>
+            <p>O sistema valida seu prompt em tempo real, indicando possíveis problemas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Section -->
+    <div class="about-section support-section">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="section-badge">Apoie o Projeto</div>
+          <h2 class="gradient-text mb-4">Ajude-nos a Continuar</h2>
+          <p class="text-light mb-4">
+            O <strong>Prompt Builder</strong> é um projeto open source desenvolvido com paixão.
+            Se você achou útil, considere apoiar o desenvolvimento com uma doação.
+          </p>
+          <p class="text-muted mb-4">
+            Sua contribuição nos ajuda a:
+          </p>
+          <ul class="support-list">
+            <li><i class="bi bi-check-circle-fill"></i> Manter o projeto gratuito para todos</li>
+            <li><i class="bi bi-check-circle-fill"></i> Adicionar novas funcionalidades</li>
+            <li><i class="bi bi-check-circle-fill"></i> Melhorar a documentação</li>
+            <li><i class="bi bi-check-circle-fill"></i> Criar mais perfis e templates</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="donation-card">
+            <div class="donation-header">
+              <i class="bi bi-heart-fill"></i>
+              <h4>Faça uma Doação</h4>
+            </div>
+
+            <div class="donation-buttons">
+              <!-- PIX -->
+              <a href="#" class="donation-btn pix" onclick="copyPix()">
+                <div class="btn-icon">
+                  <svg viewBox="0 0 512 512" fill="currentColor" width="24" height="24">
+                    <path
+                      d="M242.4 292.5C247.8 287.1 257.1 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L## 103.3 391.5H112.6C132.6 391.5 152.5 383.7 166.7 369.5L242.4 292.5zM262.5 218.9C257.1 224.4 247.8 224.4 242.4 218.9L165.4 141.9C151.2 127.7 132.3 119.9 112.3 119.9H103L200.4 22.64C230.7-7.547 279.9-7.547 310.2 22.64L407.4 119.9H392.3C372.3 119.9 353.4 127.7 339.2 141.9L262.5 218.9zM112.3 391.5C132.3 391.5 151.2 383.7 165.4 369.5L242.4 292.5C247.8 287.1 257.1 287.1 262.5 292.5L339.5 369.5C353.7 383.7 372.6 391.5 392.6 391.5H407.7L310.6 488.6C280.3 518.1 231.1 518.1 200.8 488.6L103.3 391.5H112.3z" />
+                  </svg>
+                </div>
+                <div class="btn-content">
+                  <span class="btn-title">PIX</span>
+                  <span class="btn-desc">Copiar chave PIX</span>
+                </div>
+              </a>
+
+              <!-- PayPal -->
+              <a href="https://www.paypal.com/donate/?business=SEU_EMAIL_PAYPAL" target="_blank"
+                class="donation-btn paypal">
+                <div class="btn-icon">
+                  <i class="bi bi-paypal"></i>
+                </div>
+                <div class="btn-content">
+                  <span class="btn-title">PayPal</span>
+                  <span class="btn-desc">Doar via PayPal</span>
+                </div>
+              </a>
+
+              <!-- GitHub Sponsors -->
+              <a href="https://github.com/sponsors/SEU_USUARIO" target="_blank" class="donation-btn github">
+                <div class="btn-icon">
+                  <i class="bi bi-github"></i>
+                </div>
+                <div class="btn-content">
+                  <span class="btn-title">GitHub Sponsors</span>
+                  <span class="btn-desc">Apoio mensal</span>
+                </div>
+              </a>
+
+              <!-- Buy Me a Coffee -->
+              <a href="https://www.buymeacoffee.com/SEU_USUARIO" target="_blank" class="donation-btn coffee">
+                <div class="btn-icon">
+                  <i class="bi bi-cup-hot-fill"></i>
+                </div>
+                <div class="btn-content">
+                  <span class="btn-title">Buy Me a Coffee</span>
+                  <span class="btn-desc">Pague um café ☕</span>
+                </div>
+              </a>
+            </div>
+
+            <div class="donation-footer">
+              <p><i class="bi bi-shield-check"></i> Todas as doações são seguras</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad Banner Bottom -->
+    <div class="ad-container ad-horizontal my-5">
+      <div class="ad-placeholder">
+        <i class="bi bi-megaphone"></i>
+        <span>Espaço para Anúncio (Google Ads)</span>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="about-section">
+      <div class="text-center mb-5">
+        <div class="section-badge mx-auto">Tecnologias</div>
+        <h2 class="gradient-text">Construído com</h2>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-item">
+          <i class="bi bi-filetype-html"></i>
+          <span>HTML5</span>
+        </div>
+        <div class="tech-item">
+          <i class="bi bi-filetype-css"></i>
+          <span>CSS3</span>
+        </div>
+        <div class="tech-item">
+          <i class="bi bi-filetype-js"></i>
+          <span>JavaScript</span>
+        </div>
+        <div class="tech-item">
+          <i class="bi bi-bootstrap"></i>
+          <span>Bootstrap</span>
+        </div>
+        <div class="tech-item">
+          <i class="bi bi-hdd-network"></i>
+          <span>Node.js</span>
+        </div>
+        <div class="tech-item">
+          <i class="bi bi-database"></i>
+          <span>MongoDB</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <div class="cta-content">
+        <h2 class="gradient-text">Pronto para Começar?</h2>
+        <p class="text-muted">Comece a criar prompts otimizados agora mesmo!</p>
+        <a href="/" class="btn-cta">
+          <i class="bi bi-rocket-takeoff"></i> Abrir Prompt Builder
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // PIX Copy function
+  function copyPix() {
+    const pixKey = 'SEU_EMAIL_OU_CHAVE_PIX'; // Substitua pela sua chave PIX
+    navigator.clipboard.writeText(pixKey).then(() => {
+      if (window.core && window.core.toast) {
+        window.core.toast('Chave PIX copiada!', 'success');
+      } else {
+        alert('Chave PIX copiada: ' + pixKey);
+      }
+    });
+    return false;
+  }
+
+  // Google AdSense initialization (uncomment when ready)
+  // (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
